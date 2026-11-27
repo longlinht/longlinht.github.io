@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!-- [[! Document Settings ]] -->
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- [[! Page Meta ]] -->
+    <title>初识渲染集群管理软件</title>
+    <meta name="description" content="与机器，人，神共舞 - 编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="shortcut icon" href="/assets/images/favicon.ico" >
+
+    <!-- [[! Styles'n'Scripts ]] -->
+    <link rel="stylesheet" type="text/css" href="/assets/css/screen.css" />
+    <link rel="stylesheet" type="text/css"
+          href="//fonts.googleapis.com/css?family=Merriweather:300,700,700italic,300italic|Open+Sans:700,400" />
+    <link rel="stylesheet" type="text/css" href="/assets/css/syntax.css" />
+    
+    <!-- [[! Ghost outputs important style and meta data with this tag ]] -->
+        <link rel="canonical" href="/" />
+    <meta name="referrer" content="origin" />
+    <link rel="next" href="/page2/" />
+
+    <meta property="og:site_name" content="与机器，人，神共舞" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="与机器，人，神共舞" />
+    <meta property="og:description" content="编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景" />
+    <meta property="og:url" content="/" />
+    <meta property="og:image" content="/assets/images/cover1.jpg" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="与机器，人，神共舞" />
+    <meta name="twitter:description" content="编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景" />
+    <meta name="twitter:url" content="/" />
+    <meta name="twitter:image:src" content="/assets/images/cover1.jpg" />
+
+    <script type="application/ld+json">
+{
+    "@context": "http://schema.org",
+    "@type": "Website",
+    "publisher": "Tao's Page",
+    "url": "/",
+    "image": "/assets/images/cover1.jpg",
+    "description": "编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景"
+}
+    </script>
+
+    <meta name="generator" content="Jekyll 3.0.0" />
+    <link rel="alternate" type="application/rss+xml" title="与机器，人，神共舞" href="/rss.xml" />
+
+</head>
+<body class="home-template nav-closed">
+
+    <div class="nav">
+    <h3 class="nav-title">Menu</h3>
+    <a href="#" class="nav-close">
+        <span class="hidden">Close</span>
+    </a>
+    <ul>
+        <li class="nav-home " role="presentation"><a href="/">Home</a></li>
+        <li class="nav-about " role="presentation"><a href="/about.html">About</a></li>
+        <li class="nav-fables " role="presentation"><a href="/tag/machine/">Machine</a></li>
+        <li class="nav-speeches " role="presentation"><a href="/tag/human/">Human</a></li>
+        <li class="nav-fiction " role="presentation"><a href="/tag/god/">God</a></li>
+        <li class="nav-author " role="presentation"><a href="/author/hetao/">Author</a></li>
+    </ul>
+    <a class="subscribe-button icon-feed" href="/vocab.html">Apps</a>
+</div>
+<span class="nav-cover"></span>
+
+
+    <div class="site-wrapper">
+
+        <!-- [[! Everything else gets inserted here ]] -->
+        <!-- default -->
+
+<!-- The comment above "< default" means - insert everything in this file into -->
+    <!-- the [body] of the default.hbs template, which contains our header/footer. -->
+
+<!-- Everything inside the #post tags pulls data from the post -->
+<!-- #post -->
+
+<header class="main-header post-head no-cover">
+    <nav class="main-nav  clearfix">
+        
+        
+    </nav>
+</header>
+
+<main class="content" role="main">
+
+    <article class="post tag-machine">
+
+        <header class="post-header">
+            <h1 class="post-title">初识渲染集群管理软件</h1>
+            <section class="post-meta">
+            <!-- <a href='/'>Tao He</a> -->
+
+            
+            <time class="post-date" datetime="2010-10-20">20 Oct 2010</time>
+                <!-- [[tags prefix=" on "]] -->
+                
+                on
+                
+                    
+                       <a href='/tag/machine'>Machine</a>
+                    
+                
+                
+            </section>
+        </header>
+
+        <section class="post-content">
+
+            <p>入职快三周了。这段时间除了读代码，花得最多的时间就是弄明白：我们的客户是谁，他们遇到了什么问题，我们的软件到底帮他们解决了什么。这篇文章把我目前的理解整理一下，可能有不准确的地方，以后理解深了再修正。</p>
+
+<h4 id="渲染最后一步也是最慢的一步">渲染：最后一步，也是最慢的一步</h4>
+
+<p>拿室内装修效果图来举例。设计师在 3ds Max 或 Maya 里把房间建好模，摆好家具，贴上地板、墙面的材质，再打好灯光。到这一步，场景还只是一堆模型和参数。要变成客户能看到的、照片一样的效果图，还要经过”渲染”：渲染器根据光线、材质去计算每一个像素的颜色。</p>
+
+<p>问题在于渲染非常慢。场景越复杂、分辨率越高、光线效果越真实，算得就越久。如果是动画，每秒二十几帧，一段几十秒的动画就是上千张图，每一张都要单独算。一台电脑慢慢算，可能要算好多天。</p>
+
+<h4 id="渲染农场很多台机器一起算">渲染农场：很多台机器一起算</h4>
+
+<p>解决的办法很直接：多找一些机器一起算。专门用来渲染的机器集中放在一起，就叫渲染农场（render farm）。我们客户的机器很多是刀片服务器，一个机箱里插着很多块服务器板子，每一块就是一台独立的计算机，每台机器上都装着 3ds Max、Maya 这样的渲染软件。在我们的软件里，这样的一台机器叫做一个”渲染节点”。</p>
+
+<p>但机器多了，新的问题就来了：</p>
+
+<ul>
+  <li>几十上百台机器，不可能一台一台去远程登录、手动打开 3ds Max、手动点渲染；</li>
+  <li>一个任务要拆成很多份（比如按帧拆），分到不同的机器上算，算完还要把结果收回来；</li>
+  <li>有的机器忙，有的机器闲，任务该怎么分配；</li>
+  <li>某台机器渲染到一半崩了、死机了，那一部分任务要能重新分给别的机器；</li>
+  <li>好几个用户同时提交任务，谁先谁后。</li>
+</ul>
+
+<h4 id="我们的软件做了什么">我们的软件做了什么</h4>
+
+<p>我们做的就是一套”渲染集群管理软件”。它的核心思路是：<strong>把这一台台机器作为一个集群来统一管理</strong>，用户只需要把任务交给集群，剩下的事交给软件。</p>
+
+<p>按我目前的理解，整个系统大概分成这几部分：</p>
+
+<ol>
+  <li><strong>提交端</strong>：用户在自己的电脑上，把做好的场景作为一个渲染任务提交上来，同时设置好要渲染哪些帧、输出到哪里等参数。</li>
+  <li><strong>管理端</strong>：整个集群的”大脑”。它知道每个节点的状态，负责把任务拆开、排队、分配到空闲的节点上，并跟踪每一部分的进度。</li>
+  <li><strong>节点上的程序</strong>：在每个渲染节点上常驻运行，接收分配过来的任务，调用本机的 3ds Max 或 Maya 去渲染，把进度、日志和结果汇报回去。</li>
+  <li><strong>监控界面</strong>：让管理员能看到所有节点和任务的情况，哪台机器在算什么、算到哪儿了、有没有出错，并且可以暂停、重试或者调整任务。</li>
+</ol>
+
+<p>这样一来，对用户来说，一个上千帧的动画也只是”提交一个任务，然后等结果”。</p>
+
+<h4 id="谁在用怎么卖">谁在用，怎么卖</h4>
+
+<p>我们的软件是比较传统的商业模式：<strong>卖 license</strong>。客户买了授权，装在自己的机器上用。</p>
+
+<p>客户主要有两类：</p>
+
+<ul>
+  <li><strong>渲染农场</strong>：手里有大量机器，专门对外提供渲染服务，他们需要一套可靠的系统来管理整个机房；</li>
+  <li><strong>小型的工作室</strong>：比如做建筑可视化、室内效果图的团队，自己有十几、几十台机器，也需要把它们管起来。</li>
+</ul>
+
+<p>在这个领域，我们唯一真正的竞争对手是国外的一款产品，叫 Deadline。能和国外的成熟产品正面竞争，我觉得挺酷的，这也是我觉得这份工作有意思的地方之一。</p>
+
+<h4 id="一点感受">一点感受</h4>
+
+<p>刚来的时候，我以为自己做的就是”写一个 C++ 程序”。弄明白业务之后才发现，写代码之前，先要搞清楚这个程序是给谁用的、他们为什么需要它。比如，”渲染到一半机器崩了怎么办”，在学校写作业的时候根本不会去想，但对于一个要连续跑几天任务的渲染农场来说，这是最基本的要求。</p>
+
+<p>接下来我要开始接手一些实际的开发任务了，到时候再记录。</p>
+
+
+        </section>
+
+        <footer class="post-footer">
+
+            <!-- Everything inside the #author tags pulls data from the author -->
+            <!-- #author-->
+            
+
+            <!-- Add Disqus Comments -->
+            
+
+        </footer>
+
+    </article>
+
+</main>
+
+<aside class="read-next">
+
+    <!-- [[! next_post ]] -->
+    
+        <a class="read-next-story no-cover" href="/first-month-of-real-programming">
+            <section class="post">
+                <h2>工作一个月：从写作业到写真正的代码</h2>
+                <p>10 月的最后一天。入职一个月，我慢慢从最初的装环境、熟悉业务，开始接触实际的代码工作了。趁月底，记一下这一个月的真实情况和感受。 #### 这一个月实际在做什么 上一篇从业务角度写了我们的渲染集群管理软件，真正打开代码看进去之后，才清楚它在实现上是怎么分工的： - **管理界面**（用户用来管理渲染节点、查看任务状态的界面）：用的是 **GWT** 来做前端界面和数据交互； - **节点的调度程序**：用的是 **Java**； - **渲染机器上的节点程序**：只有装在各个渲染节点上的这一部分，是用 **C++**...</p>
+            </section>
+        </a>
+    
+    <!-- [[! /next_post ]] -->
+    <!-- [[! prev_post ]] -->
+    
+        <a class="read-next-story prev no-cover" href="/my-first-job-at-a-rendering-startup">
+            <section class="post">
+                <h2>初入创业公司</h2>
+                <p>今年夏天，我本科毕业了，拿的是双学士学位。9 月底、10 月初这段时间，我正式入职了第一份工作：一家做渲染的创业公司。到今天差不多两周，趁着刚过完国庆，记一下这段时间的事情和想法。 为什么选了一家创业公司 找工作的时候其实也纠结过：去大公司，还是去小公司？大公司稳定、流程规范，听起来很踏实；但我总觉得，刚毕业的人进了大公司，很可能只是一颗螺丝钉，做的是一个大系统里很小很小的一块。 这家公司是三位北大毕业的硕士研究生一起创办的。和他们聊的时候，我感觉他们对自己要做的事情想得很清楚，而且技术上很扎实。公司不大，但做的是一个完整的产品，从客户端到服务端都是自己写的。我想，在这样的地方，我能接触到的东西会更多，成长也会更快。所以最后就决定来了。 公司是做什么的 用一句话说：我们做渲染农场相关的软件。 做过三维的人应该知道，用 3ds Max 或者 Maya 建好模型、贴好材质、打好灯光之后，还有最后一步”渲染”，就是让电脑把场景一帧一帧算成图片。这一步非常吃计算资源，一张复杂的效果图在一台普通电脑上可能要算很久，一段动画更是要算成千上万帧。 所以就有了”渲染农场”：一大堆专门用来渲染的机器放在一起，大家一起分担渲染任务。我们公司的主营业务，就是做一套渲染集群管理软件，把这些机器作为一个整体管起来，帮用户把渲染任务跑完。具体的业务我还在熟悉中，等我搞明白了再专门写一篇。...</p>
+            </section>
+        </a>
+    
+    <!-- [[! /prev_post ]] -->
+</aside>
+
+<!-- /post -->
+
+
+        <footer class="site-footer clearfix">
+          <section class="copyright"><a href="/">与机器，人，神共舞</a> &copy; 2026</section>
+        </footer>
+    </div>
+    <!-- [[! Ghost outputs important scripts and data with this tag ]] -->
+    <script type="text/javascript" src="https://code.jquery.com/jquery-1.11.3.min.js"></script>
+    <!-- [[! The main JavaScript file for Casper ]] -->
+    <script type="text/javascript" src="/assets/js/jquery.fitvids.js"></script>
+    <script type="text/javascript" src="/assets/js/index.js"></script>
+
+    <!-- Add Google Analytics  -->
+        <!-- Google Analytics Tracking code -->
+     <script>
+	    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+	    ga('create', 'UA-78960009-1', 'auto');
+	    ga('send', 'pageview');
+
+     </script>
+   
+</body>
+</html>

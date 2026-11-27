@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!-- [[! Document Settings ]] -->
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- [[! Page Meta ]] -->
+    <title>工作一个月：从写作业到写真正的代码</title>
+    <meta name="description" content="与机器，人，神共舞 - 编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="shortcut icon" href="/assets/images/favicon.ico" >
+
+    <!-- [[! Styles'n'Scripts ]] -->
+    <link rel="stylesheet" type="text/css" href="/assets/css/screen.css" />
+    <link rel="stylesheet" type="text/css"
+          href="//fonts.googleapis.com/css?family=Merriweather:300,700,700italic,300italic|Open+Sans:700,400" />
+    <link rel="stylesheet" type="text/css" href="/assets/css/syntax.css" />
+    
+    <!-- [[! Ghost outputs important style and meta data with this tag ]] -->
+        <link rel="canonical" href="/" />
+    <meta name="referrer" content="origin" />
+    <link rel="next" href="/page2/" />
+
+    <meta property="og:site_name" content="与机器，人，神共舞" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="与机器，人，神共舞" />
+    <meta property="og:description" content="编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景" />
+    <meta property="og:url" content="/" />
+    <meta property="og:image" content="/assets/images/cover1.jpg" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="与机器，人，神共舞" />
+    <meta name="twitter:description" content="编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景" />
+    <meta name="twitter:url" content="/" />
+    <meta name="twitter:image:src" content="/assets/images/cover1.jpg" />
+
+    <script type="application/ld+json">
+{
+    "@context": "http://schema.org",
+    "@type": "Website",
+    "publisher": "Tao's Page",
+    "url": "/",
+    "image": "/assets/images/cover1.jpg",
+    "description": "编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景"
+}
+    </script>
+
+    <meta name="generator" content="Jekyll 3.0.0" />
+    <link rel="alternate" type="application/rss+xml" title="与机器，人，神共舞" href="/rss.xml" />
+
+</head>
+<body class="home-template nav-closed">
+
+    <div class="nav">
+    <h3 class="nav-title">Menu</h3>
+    <a href="#" class="nav-close">
+        <span class="hidden">Close</span>
+    </a>
+    <ul>
+        <li class="nav-home " role="presentation"><a href="/">Home</a></li>
+        <li class="nav-about " role="presentation"><a href="/about.html">About</a></li>
+        <li class="nav-fables " role="presentation"><a href="/tag/machine/">Machine</a></li>
+        <li class="nav-speeches " role="presentation"><a href="/tag/human/">Human</a></li>
+        <li class="nav-fiction " role="presentation"><a href="/tag/god/">God</a></li>
+        <li class="nav-author " role="presentation"><a href="/author/hetao/">Author</a></li>
+    </ul>
+    <a class="subscribe-button icon-feed" href="/vocab.html">Apps</a>
+</div>
+<span class="nav-cover"></span>
+
+
+    <div class="site-wrapper">
+
+        <!-- [[! Everything else gets inserted here ]] -->
+        <!-- default -->
+
+<!-- The comment above "< default" means - insert everything in this file into -->
+    <!-- the [body] of the default.hbs template, which contains our header/footer. -->
+
+<!-- Everything inside the #post tags pulls data from the post -->
+<!-- #post -->
+
+<header class="main-header post-head no-cover">
+    <nav class="main-nav  clearfix">
+        
+        
+    </nav>
+</header>
+
+<main class="content" role="main">
+
+    <article class="post tag-machine">
+
+        <header class="post-header">
+            <h1 class="post-title">工作一个月：从写作业到写真正的代码</h1>
+            <section class="post-meta">
+            <!-- <a href='/'>Tao He</a> -->
+
+            
+            <time class="post-date" datetime="2010-10-31">31 Oct 2010</time>
+                <!-- [[tags prefix=" on "]] -->
+                
+                on
+                
+                    
+                       <a href='/tag/machine'>Machine</a>
+                    
+                
+                
+            </section>
+        </header>
+
+        <section class="post-content">
+
+            <p>10 月的最后一天。入职一个月，我慢慢从最初的装环境、熟悉业务，开始接触实际的代码工作了。趁月底，记一下这一个月的真实情况和感受。</p>
+
+<h4 id="这一个月实际在做什么">这一个月实际在做什么</h4>
+
+<p>上一篇从业务角度写了我们的渲染集群管理软件，真正打开代码看进去之后，才清楚它在实现上是怎么分工的：</p>
+
+<ul>
+  <li><strong>管理界面</strong>（用户用来管理渲染节点、查看任务状态的界面）：用的是 <strong>GWT</strong> 来做前端界面和数据交互；</li>
+  <li><strong>节点的调度程序</strong>：用的是 <strong>Java</strong>；</li>
+  <li><strong>渲染机器上的节点程序</strong>：只有装在各个渲染节点上的这一部分，是用 <strong>C++</strong> 写的。</li>
+</ul>
+
+<p>我刚毕业进来，这一个月里虽然这几个部分的代码都会去翻一翻、看一看，但真正深度介入去做的，其实只有<strong>管理界面</strong>这一块——主要就是用 GWT 做一点点 UI 上的调整和数据展示之类的工作。至于 Java 写的调度程序和 C++ 写的节点程序，目前还没有真正参与进去。</p>
+
+<h4 id="第一个感受代码不是写给自己看的">第一个感受：代码不是写给自己看的</h4>
+
+<p>在学校写程序，能跑、结果对，就算完成了。代码写成什么样，只有自己和老师看。</p>
+
+<p>工作之后完全不一样。哪怕只是改一点管理界面的 UI、多展示几个字段，写出来的代码也是要合进项目里的，以后都会有人来读、来改，很可能就是几个月后的我自己。一开始我改一个小地方，觉得页面显示对了就行，结果被同事指出：变量名起得太随意、一个函数里塞了太多东西、和周围代码的风格也不一致。这些在学校从来没人要求过，但在多人协作的项目里，它们和”功能能不能跑通”一样重要。</p>
+
+<h4 id="第二个感受先看懂来龙去脉再动手">第二个感受：先看懂来龙去脉，再动手</h4>
+
+<p>虽然目前改的主要是界面和数据展示，但页面上显示的每一个节点状态、每一项数据，都是从后端一路传过来的。</p>
+
+<p>我刚开始的毛病是太急，看到页面上某个地方不对，找到看起来出问题的那一行，直接就改。有时候表面上看着正常了，其实并没有弄明白那个字段真正的含义，或者漏掉了别的状态。后来慢慢养成了一个习惯：动手之前，先把相关的代码顺一遍，搞清楚数据是从哪儿来的、不同状态下代表什么意思，再下手改。这样看起来慢一点，但返工少了，反而更踏实。</p>
+
+<h4 id="第三个感受看-c-代码攒下了一串问题">第三个感受：看 C++ 代码攒下了一串问题</h4>
+
+<p>虽然这一个月还没动手写渲染机器上的节点程序，但平时去读那部分 C++ 代码的时候，还是明显感觉到大学里学的那点东西不够用了。书上的语法看着都眼熟，真放到实际项目里，光看代码就已经攒了一串问题：</p>
+
+<ul>
+  <li>为什么这里只写了一句 <code class="language-plaintext highlighter-rouge">class Foo;</code>，而不是直接 <code class="language-plaintext highlighter-rouge">#include</code> 头文件？</li>
+  <li>为什么不要在头文件里写 <code class="language-plaintext highlighter-rouge">using namespace std</code>？</li>
+  <li>一个类里管理了资源，拷贝构造、赋值运算符、析构函数要怎么配合？</li>
+  <li>模板的实现为什么都放在头文件里，放到 <code class="language-plaintext highlighter-rouge">.cpp</code> 里就链接报错？</li>
+  <li>拆分一个字符串，在别的语言里一行就搞定，C++ 里该怎么写？</li>
+</ul>
+
+<p>这些问题我打算趁现在一边补基础，一边查资料、写小程序验证，然后整理成笔记放到博客上，也算是为后面真正接触节点程序做准备。</p>
+
+<h4 id="第四个感受要敢问">第四个感受：要敢问</h4>
+
+<p>小公司最大的好处，是遇到问题可以直接找写那块代码的人。一开始我总不好意思问，怕问的问题太简单，自己闷头查半天。后来发现，不管是 GWT 里不太熟悉的写法，还是项目里一些历史遗留的约定，光看代码很难猜出来，同事一句话就能点透。当然，问之前要先自己想过、查过，把问题说清楚。这一点我还在练习。</p>
+
+<h4 id="接下来">接下来</h4>
+
+<ul>
+  <li>先把管理界面这边的开发工作做扎实，尽快能独立负责完整的小功能；</li>
+  <li>把上面那串 C++ 问题一个个弄明白，写成博客；</li>
+  <li>继续熟悉调度程序和节点程序的代码，争取早点参与到更核心的模块里。</li>
+</ul>
+
+<p>第一份工作的第一个月就这样过去了，虽然做的还只是很小的一块，但感觉学到的东西比大学最后一年还多。继续加油。</p>
+
+
+        </section>
+
+        <footer class="post-footer">
+
+            <!-- Everything inside the #author tags pulls data from the author -->
+            <!-- #author-->
+            
+
+            <!-- Add Disqus Comments -->
+            
+
+        </footer>
+
+    </article>
+
+</main>
+
+<aside class="read-next">
+
+    <!-- [[! next_post ]] -->
+    
+        <a class="read-next-story no-cover" href="/forward-declaration-in-cpp">
+            <section class="post">
+                <h2>Forward declaration in C++</h2>
+                <p>Why need use forward declaration? when we can use it? I will figure out these...</p>
+            </section>
+        </a>
+    
+    <!-- [[! /next_post ]] -->
+    <!-- [[! prev_post ]] -->
+    
+        <a class="read-next-story prev no-cover" href="/what-a-render-farm-manager-does">
+            <section class="post">
+                <h2>初识渲染集群管理软件</h2>
+                <p>入职快三周了。这段时间除了读代码，花得最多的时间就是弄明白：我们的客户是谁，他们遇到了什么问题，我们的软件到底帮他们解决了什么。这篇文章把我目前的理解整理一下，可能有不准确的地方，以后理解深了再修正。 渲染：最后一步，也是最慢的一步 拿室内装修效果图来举例。设计师在 3ds Max 或 Maya 里把房间建好模，摆好家具，贴上地板、墙面的材质，再打好灯光。到这一步，场景还只是一堆模型和参数。要变成客户能看到的、照片一样的效果图，还要经过”渲染”：渲染器根据光线、材质去计算每一个像素的颜色。 问题在于渲染非常慢。场景越复杂、分辨率越高、光线效果越真实，算得就越久。如果是动画，每秒二十几帧，一段几十秒的动画就是上千张图，每一张都要单独算。一台电脑慢慢算，可能要算好多天。 渲染农场：很多台机器一起算 解决的办法很直接：多找一些机器一起算。专门用来渲染的机器集中放在一起，就叫渲染农场（render farm）。我们客户的机器很多是刀片服务器，一个机箱里插着很多块服务器板子，每一块就是一台独立的计算机，每台机器上都装着 3ds Max、Maya 这样的渲染软件。在我们的软件里，这样的一台机器叫做一个”渲染节点”。...</p>
+            </section>
+        </a>
+    
+    <!-- [[! /prev_post ]] -->
+</aside>
+
+<!-- /post -->
+
+
+        <footer class="site-footer clearfix">
+          <section class="copyright"><a href="/">与机器，人，神共舞</a> &copy; 2026</section>
+        </footer>
+    </div>
+    <!-- [[! Ghost outputs important scripts and data with this tag ]] -->
+    <script type="text/javascript" src="https://code.jquery.com/jquery-1.11.3.min.js"></script>
+    <!-- [[! The main JavaScript file for Casper ]] -->
+    <script type="text/javascript" src="/assets/js/jquery.fitvids.js"></script>
+    <script type="text/javascript" src="/assets/js/index.js"></script>
+
+    <!-- Add Google Analytics  -->
+        <!-- Google Analytics Tracking code -->
+     <script>
+	    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+	    ga('create', 'UA-78960009-1', 'auto');
+	    ga('send', 'pageview');
+
+     </script>
+   
+</body>
+</html>

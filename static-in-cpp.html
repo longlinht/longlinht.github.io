@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!-- [[! Document Settings ]] -->
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- [[! Page Meta ]] -->
+    <title>C++ 中的 static：一个关键字，几种意思</title>
+    <meta name="description" content="与机器，人，神共舞 - 编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="shortcut icon" href="/assets/images/favicon.ico" >
+
+    <!-- [[! Styles'n'Scripts ]] -->
+    <link rel="stylesheet" type="text/css" href="/assets/css/screen.css" />
+    <link rel="stylesheet" type="text/css"
+          href="//fonts.googleapis.com/css?family=Merriweather:300,700,700italic,300italic|Open+Sans:700,400" />
+    <link rel="stylesheet" type="text/css" href="/assets/css/syntax.css" />
+    
+    <!-- [[! Ghost outputs important style and meta data with this tag ]] -->
+        <link rel="canonical" href="/" />
+    <meta name="referrer" content="origin" />
+    <link rel="next" href="/page2/" />
+
+    <meta property="og:site_name" content="与机器，人，神共舞" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="与机器，人，神共舞" />
+    <meta property="og:description" content="编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景" />
+    <meta property="og:url" content="/" />
+    <meta property="og:image" content="/assets/images/cover1.jpg" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="与机器，人，神共舞" />
+    <meta name="twitter:description" content="编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景" />
+    <meta name="twitter:url" content="/" />
+    <meta name="twitter:image:src" content="/assets/images/cover1.jpg" />
+
+    <script type="application/ld+json">
+{
+    "@context": "http://schema.org",
+    "@type": "Website",
+    "publisher": "Tao's Page",
+    "url": "/",
+    "image": "/assets/images/cover1.jpg",
+    "description": "编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景"
+}
+    </script>
+
+    <meta name="generator" content="Jekyll 3.0.0" />
+    <link rel="alternate" type="application/rss+xml" title="与机器，人，神共舞" href="/rss.xml" />
+
+</head>
+<body class="home-template nav-closed">
+
+    <div class="nav">
+    <h3 class="nav-title">Menu</h3>
+    <a href="#" class="nav-close">
+        <span class="hidden">Close</span>
+    </a>
+    <ul>
+        <li class="nav-home " role="presentation"><a href="/">Home</a></li>
+        <li class="nav-about " role="presentation"><a href="/about.html">About</a></li>
+        <li class="nav-fables " role="presentation"><a href="/tag/machine/">Machine</a></li>
+        <li class="nav-speeches " role="presentation"><a href="/tag/human/">Human</a></li>
+        <li class="nav-fiction " role="presentation"><a href="/tag/god/">God</a></li>
+        <li class="nav-author " role="presentation"><a href="/author/hetao/">Author</a></li>
+    </ul>
+    <a class="subscribe-button icon-feed" href="/vocab.html">Apps</a>
+</div>
+<span class="nav-cover"></span>
+
+
+    <div class="site-wrapper">
+
+        <!-- [[! Everything else gets inserted here ]] -->
+        <!-- default -->
+
+<!-- The comment above "< default" means - insert everything in this file into -->
+    <!-- the [body] of the default.hbs template, which contains our header/footer. -->
+
+<!-- Everything inside the #post tags pulls data from the post -->
+<!-- #post -->
+
+<header class="main-header post-head no-cover">
+    <nav class="main-nav  clearfix">
+        
+        
+    </nav>
+</header>
+
+<main class="content" role="main">
+
+    <article class="post tag-machine">
+
+        <header class="post-header">
+            <h1 class="post-title">C++ 中的 static：一个关键字，几种意思</h1>
+            <section class="post-meta">
+            <!-- <a href='/'>Tao He</a> -->
+
+            
+            <time class="post-date" datetime="2011-01-16">16 Jan 2011</time>
+                <!-- [[tags prefix=" on "]] -->
+                
+                on
+                
+                    
+                       <a href='/tag/machine'>Machine</a>
+                    
+                
+                
+            </section>
+        </header>
+
+        <section class="post-content">
+
+            <p>上一篇写了 <code class="language-plaintext highlighter-rouge">const</code>，这篇写另一个在节点程序里到处出现的关键字：<code class="language-plaintext highlighter-rouge">static</code>。Java 里的 <code class="language-plaintext highlighter-rouge">static</code> 意思比较单一，就是”属于类而不属于对象”。C++ 里的 <code class="language-plaintext highlighter-rouge">static</code> 却在不同位置有不同的意思，我一开始经常搞混。整理一下，大致有四种用法。</p>
+
+<h4 id="1-函数内的-static-局部变量只初始化一次">1. 函数内的 static 局部变量：只初始化一次</h4>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">int</span> <span class="nf">NextTaskId</span><span class="p">()</span> <span class="p">{</span>
+    <span class="k">static</span> <span class="kt">int</span> <span class="n">id</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="k">return</span> <span class="o">++</span><span class="n">id</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">id</code> 存在静态存储区，而不是栈上。它只在第一次执行到这一行时初始化一次，函数返回后也不会销毁，下次调用接着用上次的值。</p>
+
+<p>注意：现在的 C++ 标准（C++03）没有规定多个线程同时第一次进入这个函数时会怎样，节点程序里有多线程，所以这种写法要小心，必要时自己加锁。</p>
+
+<h4 id="2-文件里的-static-全局变量函数只在本文件可见">2. 文件里的 static 全局变量/函数：只在本文件可见</h4>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// agent_utils.cpp</span>
+<span class="k">static</span> <span class="kt">int</span> <span class="n">g_retryCount</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+
+<span class="k">static</span> <span class="kt">bool</span> <span class="nf">IsValidPath</span><span class="p">(</span><span class="k">const</span> <span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span> <span class="n">path</span><span class="p">)</span> <span class="p">{</span>
+    <span class="p">...</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>这里的 <code class="language-plaintext highlighter-rouge">static</code> 和”存储在哪”无关，而是<strong>链接属性</strong>：这个变量/函数只在当前 <code class="language-plaintext highlighter-rouge">.cpp</code> 文件里可见，别的文件看不到，也不会和别的文件里同名的东西冲突。</p>
+
+<p>项目大了之后，不同文件里各写一个叫 <code class="language-plaintext highlighter-rouge">IsValidPath</code> 的辅助函数很常见，如果不加 <code class="language-plaintext highlighter-rouge">static</code>，链接时就会报”重复定义”。</p>
+
+<p>C++ 里更推荐用<strong>匿名命名空间</strong>达到同样的效果：</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">namespace</span> <span class="p">{</span>
+    <span class="kt">int</span> <span class="n">g_retryCount</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="kt">bool</span> <span class="n">IsValidPath</span><span class="p">(</span><span class="k">const</span> <span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span> <span class="n">path</span><span class="p">)</span> <span class="p">{</span> <span class="p">...</span> <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h4 id="3-类的-static-数据成员所有对象共享一份">3. 类的 static 数据成员：所有对象共享一份</h4>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// task.h</span>
+<span class="k">class</span> <span class="nc">Task</span> <span class="p">{</span>
+<span class="nl">public:</span>
+    <span class="n">Task</span><span class="p">()</span> <span class="p">{</span> <span class="o">++</span><span class="n">count_</span><span class="p">;</span> <span class="p">}</span>
+    <span class="o">~</span><span class="n">Task</span><span class="p">()</span> <span class="p">{</span> <span class="o">--</span><span class="n">count_</span><span class="p">;</span> <span class="p">}</span>
+    <span class="k">static</span> <span class="kt">int</span> <span class="n">Count</span><span class="p">()</span> <span class="p">{</span> <span class="k">return</span> <span class="n">count_</span><span class="p">;</span> <span class="p">}</span>
+<span class="nl">private:</span>
+    <span class="k">static</span> <span class="kt">int</span> <span class="n">count_</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="c1">// task.cpp</span>
+<span class="kt">int</span> <span class="n">Task</span><span class="o">::</span><span class="n">count_</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">count_</code> 属于整个类，所有 <code class="language-plaintext highlighter-rouge">Task</code> 对象共用一份。这一点和 Java 是一样的。</p>
+
+<p>但有个 Java 里没有的坑：<strong>类里面只是声明，还必须在某一个 <code class="language-plaintext highlighter-rouge">.cpp</code> 里定义一次</strong>。我第一次写的时候漏了 <code class="language-plaintext highlighter-rouge">task.cpp</code> 里那一行，编译没问题，链接时报：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>undefined reference to `Task::count_'
+</code></pre></div></div>
+
+<p>看了半天才明白。另外，定义要放在 <code class="language-plaintext highlighter-rouge">.cpp</code> 里，不能放在头文件里，否则头文件被多个文件包含，又会变成重复定义。（<code class="language-plaintext highlighter-rouge">static const int</code> 这种整型常量可以在类内直接给初值，算是例外。）</p>
+
+<h4 id="4-类的-static-成员函数没有-this">4. 类的 static 成员函数：没有 this</h4>
+
+<p>上面的 <code class="language-plaintext highlighter-rouge">Task::Count()</code> 就是 static 成员函数。它不属于任何对象，所以：</p>
+
+<ul>
+  <li>调用时不需要对象：<code class="language-plaintext highlighter-rouge">Task::Count()</code>；</li>
+  <li>函数里没有 <code class="language-plaintext highlighter-rouge">this</code> 指针，不能访问非 static 成员。</li>
+</ul>
+
+<p>一个常见用途是做线程函数的入口。创建线程的 C 接口（比如 <code class="language-plaintext highlighter-rouge">pthread_create</code>）只接受普通函数指针，不能直接传成员函数，节点程序里的写法是：</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">Worker</span> <span class="p">{</span>
+<span class="nl">public:</span>
+    <span class="kt">void</span> <span class="n">Start</span><span class="p">()</span> <span class="p">{</span>
+        <span class="n">pthread_create</span><span class="p">(</span><span class="o">&amp;</span><span class="n">tid_</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">Worker</span><span class="o">::</span><span class="n">ThreadEntry</span><span class="p">,</span> <span class="k">this</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="nl">private:</span>
+    <span class="k">static</span> <span class="kt">void</span><span class="o">*</span> <span class="n">ThreadEntry</span><span class="p">(</span><span class="kt">void</span><span class="o">*</span> <span class="n">arg</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">Worker</span><span class="o">*</span> <span class="n">self</span> <span class="o">=</span> <span class="k">static_cast</span><span class="o">&lt;</span><span class="n">Worker</span><span class="o">*&gt;</span><span class="p">(</span><span class="n">arg</span><span class="p">);</span>
+        <span class="n">self</span><span class="o">-&gt;</span><span class="n">Run</span><span class="p">();</span>
+        <span class="k">return</span> <span class="nb">NULL</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="kt">void</span> <span class="n">Run</span><span class="p">();</span>
+    <span class="n">pthread_t</span> <span class="n">tid_</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div></div>
+
+<p>static 成员函数可以当普通函数指针用，再把 <code class="language-plaintext highlighter-rouge">this</code> 作为参数传进去，在里面转回对象指针，调用真正的成员函数。第一次看到这种写法时觉得很绕，理解之后觉得很巧妙。</p>
+
+<h4 id="顺便静态初始化顺序问题">顺便：静态初始化顺序问题</h4>
+
+<p>不同 <code class="language-plaintext highlighter-rouge">.cpp</code> 文件里的全局对象（包括 static 对象），谁先初始化是不确定的。如果一个全局对象的构造函数用到了另一个文件里的全局对象，就可能用到一个还没构造好的东西。常见的解决办法是把它放进函数里，变成第 1 种用法的 static 局部变量，第一次用到时才初始化。这其实也是单例模式的一种常见写法，以后单独写。</p>
+
+<h4 id="小结">小结</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>位置</th>
+      <th>含义</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>函数内的局部变量</td>
+      <td>静态存储，只初始化一次</td>
+    </tr>
+    <tr>
+      <td>文件作用域的变量/函数</td>
+      <td>内部链接，只在本文件可见</td>
+    </tr>
+    <tr>
+      <td>类的数据成员</td>
+      <td>所有对象共享，需在 .cpp 中定义</td>
+    </tr>
+    <tr>
+      <td>类的成员函数</td>
+      <td>不依赖对象，没有 this</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>一个关键字承担了”存储期”和”链接属性”两类完全不同的意思，难怪容易搞混。分清楚之后，再看节点程序里那些 <code class="language-plaintext highlighter-rouge">static</code>，基本都能对上号了。</p>
+
+
+        </section>
+
+        <footer class="post-footer">
+
+            <!-- Everything inside the #author tags pulls data from the author -->
+            <!-- #author-->
+            
+
+            <!-- Add Disqus Comments -->
+            
+
+        </footer>
+
+    </article>
+
+</main>
+
+<aside class="read-next">
+
+    <!-- [[! next_post ]] -->
+    
+        <a class="read-next-story no-cover" href="/pointers-vs-references-in-cpp">
+            <section class="post">
+                <h2>References vs. Pointers in C++</h2>
+                <p>In C++, references provide many of the same capabilities as pointers. In real development, we...</p>
+            </section>
+        </a>
+    
+    <!-- [[! /next_post ]] -->
+    <!-- [[! prev_post ]] -->
+    
+        <a class="read-next-story prev no-cover" href="/const-in-cpp">
+            <section class="post">
+                <h2>C++ 中的 const：哪里该加，为什么要加</h2>
+                <p>读了一阵子 Java 之后，再回头去看节点程序的 C++ 代码，第一个感觉是：const 真多。参数里有、成员函数后面有、指针前后都有。Java 里几乎不用考虑这些（final 用得也不多），C++ 里却到处都是。查了些资料，把 const 的几种用法整理一下。 1. const 变量 最简单的用法，代替...</p>
+            </section>
+        </a>
+    
+    <!-- [[! /prev_post ]] -->
+</aside>
+
+<!-- /post -->
+
+
+        <footer class="site-footer clearfix">
+          <section class="copyright"><a href="/">与机器，人，神共舞</a> &copy; 2026</section>
+        </footer>
+    </div>
+    <!-- [[! Ghost outputs important scripts and data with this tag ]] -->
+    <script type="text/javascript" src="https://code.jquery.com/jquery-1.11.3.min.js"></script>
+    <!-- [[! The main JavaScript file for Casper ]] -->
+    <script type="text/javascript" src="/assets/js/jquery.fitvids.js"></script>
+    <script type="text/javascript" src="/assets/js/index.js"></script>
+
+    <!-- Add Google Analytics  -->
+        <!-- Google Analytics Tracking code -->
+     <script>
+	    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+	    ga('create', 'UA-78960009-1', 'auto');
+	    ga('send', 'pageview');
+
+     </script>
+   
+</body>
+</html>

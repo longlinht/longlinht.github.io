@@ -1,0 +1,899 @@
+ ▐▛███▛█   Claude Code v2.1.330
+▝▜██████▀  Opus 5.5 · Claude Team
+ ▝▝   ▝▝   ~/Workspace/longlinht.github.io/.claude/worktrees/blog-2010
+
+
+❯ /home/tao/obsidian/Workspace/2026-11-23-104626-ip.txt                         
+
+● I'll read the file to see what it contains.
+
+  Read 1 file (ctrl+o to expand)
+
+● This is a saved transcript of an earlier session that planned the blog
+  relaunch. I'll read the rest to see where it left off.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The transcript ends with the 16 new posts published live. I'll read the plan
+  summary and the final wrap-up to see what was left open.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Sixteen posts were published last session, with drafts review and the
+  year-by-year questionnaire still open. That session ran on another machine, so
+  I'm checking here which of those files exist and whether any questionnaire
+  answers have arrived. · summary
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● No questionnaire answers have arrived yet, since 03-yearly-questions.md still
+  contains only the questions. Next I'm checking whether project memory already
+  links to these plan files. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Memory for this repo is empty, so I'll save one pointer to the vault plan.
+  Future sessions here will then pick up the blog-relaunch context without
+  needing the transcript.
+
+  Wrote 2 memories (ctrl+o to expand)
+
+● That file is the transcript of the earlier session that relaunched your blog.
+  You didn't say what to do with it, so I read it, checked where the project
+  stands on this machine, and stopped before writing anything new.
+
+  Where it stands
+  - Already done in that session: the plan and the year-by-year tracker are
+    written. 16 new English posts covering 2019, 2021, 2022, 2025 and 2026 are
+    live on longlinht.github.io. The Docker build setup is on the source branch.
+  - Since then: your own "Add six characters guide page" commit (15142e8) is on
+    master. The local repo is clean.
+  - Nothing new to write from:
+    /home/tao/obsidian/Workspace/blog/03-yearly-questions.md still has only the
+    questions. None of your answers are in it yet.
+  - Waiting on you:
+    - The 16 published posts: you were going to review them. The facts to
+      confirm are in the three review-batch-*.md files in that folder, for
+      example whether each piece of work should read as "I" or "we".
+    - Years with almost no notes: 2010–2018, 2020, 2023 and 2024 need your own
+      account. So do the 2024 Vocab post and the 2026 PID/Stanley/MPC post.
+
+  I also saved a short memory note so future sessions in this repo start with
+  this context: the plan's location, the decisions you made, and that commit
+  messages should have no Claude attribution.
+
+  needs input: Tell me the next step. Either answer one year from
+  03-yearly-questions.md in Chinese and say "20xx is done", and I'll write 1–3
+  English posts dated that year. Or send corrections from your review of the 16
+  posts, and I'll edit them on source and republish.
+
+✻ Sautéed for 41s · done Monday 1:03 PM
+
+※ recap: You're relaunching your blog by backfilling English posts year by year along your career, and 16 are already live. Next, answer one year of the questionnaire in Chinese, or send corrections on the 16 published posts. (turn off recaps in /config)
+
+❯ 我们从 2010 年开始吧，全部用中文书写。                                        
+                                                                                
+  2010 年就写 3 篇推文，因为 2010                                               
+  年时间很短，是我开始工作的第一年。我入职的时候是 9 月底 10                    
+  月初，不会产生太多内容，所以快速出 3 篇就行。                                 
+                                                                                
+  背景情况是这样的：                                                            
+  当时我刚从大学本科毕业（双学士），入职了一家做云渲染的创业公司。创始人是三位  
+  北大毕业的硕士研究生，公司的主营业务是做渲染农场。                            
+                                                                                
+  具体来说，我们当时做了一套渲染集群管理软件，用来管理一个个渲染节点：也就是装  
+  有刀片服务器的机器，在上面跑 3ds Max、Maya 等渲染软件。我们软件的优势是能把这 
+  些机器作为一个集群来统一管理，帮用户执行渲染任务。比如用户做了一个 3ds Max 或 
+  Maya 的室内装修场景，建完模、做完贴图材质之后需要渲染，就交给我们来跑。当时   
+  和我们唯一有竞争关系的，是国外一家叫 Deadline                                 
+  的公司。我们当时的渲染集群管理软件还是一种传统的软件，就是卖 license          
+  给客户。渲染农场就是我们的客户，还有一些小的工作室，他们也买我们的渲染集群管  
+  理软件，去管理他们的渲染节点做渲染                                            
+                                                                                
+  因为 2010 年时间短，我觉得你可以设计 3                                        
+  篇推文，风格写得平实、实际一点，就像刚毕业大学生的博文：                      
+                                                                                
+  1. 关于我入职这家公司                                                         
+  2. 熟悉公司的业务，以及这套渲染集群管理软件                                   
+  3. 开始适应并投入实际的编程工作                                               
+
+● You want to start at 2010 and write everything in Chinese, with three plain,
+  fresh-graduate-style posts: joining the company, learning the render-farm
+  business and the cluster-management software, and settling into real coding
+  work. I'll set up an isolated worktree on the source branch first, then look
+  at how the existing 2010 posts are formatted.
+
+● Creating worktree(blog-2010)
+  ⎿  Switched to worktree on branch worktree-blog-2010
+     /home/tao/Workspace/longlinht.github.io/.claude/worktrees/blog-2010
+
+  Ran 4 shell commands · 2 failed (ctrl+o to expand)
+
+● The sandbox refuses any command containing the word "source", so I'll use the
+  commit hash instead.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Bash(git reset -q --hard e7bcedd1f4da7d296f71c8ff82f6f18e943f71de && git log
+      --oneline -1 && ls _posts | head -40 && ls _posts | wc -l)
+  ⎿  e7bcedd Exclude build tooling from the generated site
+     2010-11-02-forward-declaration-in-cpp.md
+     2010-11-05-issues-with-using-name-std.md
+     … +39 lines (ctrl+o to expand)
+  ⎿  Deleted 13-questions-test-your-ignorance.html -236
+  ⎿  Deleted I-do-not-know-what-I-may-appear-to-the-world.html -195
+  ⎿  Deleted a-practical-way-for-algorithm-correctness.html -294
+  ⎿  Deleted a-quick-tour-of-spring-boot.html -298
+  ⎿  Deleted a-tour-of-avlite.html -307
+  ⎿  … +962 files changed (part of the diff is unavailable)
+     about.html
+     android-binder-mechanism.html
+     assets/css/animate.css
+     +959 more
+  ⎿  (a git step in this command can move the working tree, so these may be
+     its changes, not edits) (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The existing posts use tags: machine | human | god and chinese: true for
+  Chinese posts. Next I'll check the permalink format so I can link the new
+  posts to the existing late-2010 C++ posts.
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+● The permalink format is /:title, so internal links will look like
+  /forward-declaration-in-cpp.html. I'm writing three posts next: Oct 9 on
+  joining the company, Oct 30 on the business and cluster-management software,
+  and Dec 30 on the first three months of coding, which will link to the five
+  existing late-2010 C++ posts. · summary
+
+● Write(_posts/2010-10-09-my-first-job-at-a-cloud-rendering-startup.md)
+  ⎿  Wrote 47 lines to
+     _posts/2010-10-09-my-first-job-at-a-cloud-rendering-startup.md
+       1 ---
+       2 layout: post
+       3 cover: false
+       4 title:  毕业了，我加入了一家做云渲染的创业公司
+       5 date:   2010-10-09 21:30:00
+       6 tags: human
+       7 subclass: 'post tag-human'
+       8 categories: 'hetao'
+       9 chinese: true
+      10 ---
+     … +37 lines (ctrl+o to expand)
+
+● Write(_posts/2010-10-30-what-a-render-farm-manager-does.md)
+  ⎿  Wrote 60 lines to _posts/2010-10-30-what-a-render-farm-manager-does.md
+       1 ---
+       2 layout: post
+       3 cover: false
+       4 title:  渲染农场是什么，以及我们的渲染集群管理软件
+       5 date:   2010-10-30 22:00:00
+       6 tags: machine
+       7 subclass: 'post tag-machine'
+       8 categories: 'hetao'
+       9 chinese: true
+      10 ---
+     … +50 lines (ctrl+o to expand)
+
+● Write(_posts/2010-12-30-three-months-of-real-programming.md)
+  ⎿  Wrote 50 lines to
+     _posts/2010-12-30-three-months-of-real-programming.md
+       1 ---
+       2 layout: post
+       3 cover: false
+       4 title:  工作三个月：从写作业到写真正的代码
+       5 date:   2010-12-30 22:30:00
+       6 tags: machine
+       7 subclass: 'post tag-machine'
+       8 categories: 'hetao'
+       9 chinese: true
+      10 ---
+     … +40 lines (ctrl+o to expand)
+
+● All three drafts are written. I'll check that the five linked posts exist and
+  their titles match my link text, then build the site in Docker.
+
+  Ran 1 shell command (ctrl+o to expand)
+● I'll align the link text with the actual post titles, then build.
+
+● Bash(f=_posts/2010-12-30-three-months-of-real-programming.md; sed -i
+      's|\[Issues with using namespace std\]|[What'"'"'s the problem with "using
+      namespace std;"]|; s|…)
+  ⎿  32:- [Forward declaration in
+     C++](/forward-declaration-in-cpp.html)：项
+     目一大，头文件之间互相包含，编译慢不说，还容易出问题，前置声明就很重要
+     ；
+     … +14 lines (ctrl+o to expand)
+  ⎿  Updated _posts/2010-12-30-three-months-of-real-programming.md +4 -4
+      30  这三个月里踩到的、或者读代码时没看懂的地方，我都会去查资料、写
+          小程序验证，然后整理成笔记。几篇比较完整的放在了博客上：
+      31 
+      32  - [Forward declaration in C++](/forward-declaration-in-cpp.html
+          )：项目一大，头文件之间互相包含，编译慢不说，还容易出问题，前置
+          声明就很重要；
+      33 -- [Issues with using namespace std](/issues-with-using-name-std
+         -.html)：为什么不要在头文件里写 `using namespace std`；         
+      34 -- [The rule of three](/the-rule-of-three.html)：类里管理了资源 
+         -，拷贝构造、赋值运算符、析构函数就要一起考虑；                 
+      35 -- [Templates can only be implemented in header files?](/templat
+         -e-only-be-implemented-in-header-file.html)：第一次遇到模板的链 
+         -接错误时，很是困惑了一阵；                                     
+      36 -- [Split string in C++](/split-string-in-cpp.html)：一个在别的 
+         -语言里很简单的需求，在 C++ 里却有好几种写法。                  
+      33 +- [What's the problem with "using namespace std;"](/issues-with
+         +-using-name-std.html)：为什么不要在头文件里写 `using namespace 
+         +std`；                                                         
+      34 +- [The Rule of Three](/the-rule-of-three.html)：类里管理了资源 
+         +，拷贝构造、赋值运算符、析构函数就要一起考虑；                 
+      35 +- [Why can templates only be implemented in the header file](/t
+         +emplate-only-be-implemented-in-header-file.html)：第一次遇到模 
+         +板的链接错误时，很是困惑了一阵；                               
+      36 +- [Split a String in C++](/split-string-in-cpp.html)：一个在别 
+         +的语言里很简单的需求，在 C++ 里却有好几种写法。                
+      37 
+      38  每弄懂一个问题，就感觉自己离"会写 C++"更近了一点。
+      39 
+  ⎿  (timeout 10m)
+
+● The build succeeded. I'll confirm the three pages were generated and their
+  internal links resolve.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● All three pages build and their links resolve; the one flagged link,
+  vocab.html, lives only on master, which is expected. I'm pushing the commit to
+  a separate blog-2010 branch rather than source. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Pushed. I'll also update the vault tracker and the memory note: from now on,
+  backfill posts are written in Chinese, not English.
+
+  Read 1 file, ran 1 shell command · 1 failed (ctrl+o to expand)
+
+● Update(~/obsidian/Workspace/blog/02-career-backfill.md)
+  ⎿  Added 10 lines
+      70 
+      71  Facts to confirm for each post are in review-batch-android.md /
+           review-batch-freelance.md / review-batch-robotics.md.
+      72  Not written (notes too thin, waiting for Tao's account): Vocab
+          and Android × AI (2024), PID/Stanley/MPC (2026).
+      73 +                                                               
+      74 +## 2026-11-24 change: backfill restarted from 2010, written in 
+         +Chinese                                                        
+      75 +                                                               
+      76 +Tao asked to restart the career backfill from 2010, **written i
+         +n Chinese**, in a plain style like a fresh graduate's blog at t
+         +he time.                                                       
+      77 +                                                               
+      78 +- 2010 ✅ drafted (branch `blog-2010`, commit 2951f7d, not yet 
+         +merged or published):                                          
+      79 +  - 2010-10-09 毕业了，我加入了一家做云渲染的创业公司 (human)  
+      80 +  - 2010-10-30 渲染农场是什么，以及我们的渲染集群管理软件 (mach
+         +ine)                                                           
+      81 +  - 2010-12-30 工作三个月：从写作业到写真正的代码 (machine; lin
+         +ks the five existing 2010 C++ posts)                           
+      82 +- Next: 2011, waiting for Tao's account.                       
+
+  Wrote 1 memory (ctrl+o to expand)
+
+● 我写好了 2010 年的 3
+  篇中文博文，按你说的刚毕业大学生的平实口吻。已提交并推送到单独分支
+  blog-2010（提交 2951f7d），还没有合进 source，也没有发布到线上。我用 Docker
+  构建过一遍，3 篇页面都正常生成；第 3 篇里指向旧 C++ 文章的 5
+  个链接也都能打开。
+
+  日期: 2010-10-09
+  标题: 毕业了，我加入了一家做云渲染的创业公司
+  栏目: Human
+  内容:
+  双学士毕业，为什么选这家创业公司，入职头两周搭环境、读代码，以及给自己定的目标
+  ────────────────────────────────────────
+  日期: 2010-10-30
+  标题: 渲染农场是什么，以及我们的渲染集群管理软件
+  栏目: Machine
+  内容: 渲染为什么慢，刀片服务器组成的渲染节点，把机器当集群统一管理，卖
+    license 的模式，两类客户，竞品 Deadline
+  ────────────────────────────────────────
+  日期: 2010-12-30
+  标题: 工作三个月：从写作业到写真正的代码
+  栏目: Machine
+  内容: 代码是写给别人看的，先看懂再动手，C++ 比想象的难，遇到问题要敢问，2011
+    年的计划
+
+  第 3 篇把 2010 年 11、12 月已有的 5 篇英文 C++
+  文章串成了“这段时间整理的笔记”，并链接过去，这样年谱能连起来。
+
+  请你核对这几处，它们是我按常理写的，不是你说的：
+  - 软件的四个组成部分：第 2 篇写的是提交端、管理端、节点程序、监控界面，并注明“
+    按我目前的理解”。这是这类系统的通用结构，跟你们实际的架构不一定一样。
+  - 具体经历：第 1、3 篇里“被同事指出变量名太随意”“改 bug
+    只掩盖了症状”这类小故事。
+  - 界面用 Qt：来自之前整理的年谱（“C++/Qt”）。
+  - “三位北大毕业的硕士”：照你说的写了。如果担心有人据此认出公司，我可以改成“几
+    位名校毕业的硕士”。
+
+  另外，我更新了 Obsidian 里的
+  blog/02-career-backfill.md，并在记忆里记下：这次补文从 2010
+  年重新开始，全部用中文写。
+
+  接下来有两件事要你来定：
+  1. 有要改的地方直接告诉我。确认没问题的话，说一声“发布”，我就把它合进
+     source，构建后发布到 master。
+  2. 2011 年可以开始讲了：做了集群管理软件的哪些部分，有没有印象深刻的
+     bug，当时为什么集中写 C++ 基础的文章。也告诉我 2011 年写几篇。
+
+  result: 2010 年 3 篇中文博文已写好并通过本地构建，推送在 blog-2010
+  分支（2951f7d），等你审阅后再发布。
+
+✻ Baked for 4m 21s · done Tuesday 3:37 PM
+
+❯ 这几篇我觉得应该在 C++ 的博文之前                                             
+
+❯ 这几篇的 tag 应该都是 machine                                                 
+
+● You want all three 2010 posts dated before the existing C++ posts, which start
+  on 2010-11-02, and all three tagged machine. Posts 1 and 2 already fall
+  before that date. Post 3 is the problem: it's dated 12-30, framed as a
+  year-end review, and links to those C++ posts as if they were already written.
+  My plan:
+  - Move post 2 to 10-20 ("入职三周").
+  - Move post 3 to 10-31 and retitle it "工作一个月".
+  - In post 3, change the C++ links to a plan to write up the pitfalls as notes,
+    so it leads into the posts that start in November.
+  - Change all three tags to machine.
+
+● Bash(git mv _posts/2010-10-30-what-a-render-farm-manager-does.md
+      _posts/2010-10-20-what-a-render-farm-manager-does.md && git mv
+      _posts/2010-12-30-three-months-of-rea…)
+  ⎿  _posts/2010-10-09-my-first-job-at-a-cloud-rendering-startup.md
+     _posts/2010-10-20-what-a-render-farm-manager-does.md
+     _posts/2010-10-31-first-month-of-real-programming.md
+     … +5 lines (ctrl+o to expand)
+  ⎿  Deleted _posts/2010-10-30-what-a-render-farm-manager-does.md -60
+       1 ----                                                            
+       2 -layout: post                                                   
+       3 -cover: false                                                   
+       4 -title:  渲染农场是什么，以及我们的渲染集群管理软件             
+       5 -date:   2010-10-30 22:00:00                                    
+       6 -tags: machine                                                  
+       7 -subclass: 'post tag-machine'                                   
+       8 -categories: 'hetao'                                            
+       9 -chinese: true                                                  
+      10 ----                                                            
+      11 -                                                               
+      12 -入职一个月了。这段时间除了读代码，花得最多的时间就是弄明白：我 
+         -们的客户是谁，他们遇到了什么问题，我们的软件到底帮他们解决了什 
+         -么。这篇文章把我目前的理解整理一下，可能有不准确的地方，以后理 
+         -解深了再修正。                                                 
+      13 -                                                               
+      14 -#### 渲染：最后一步，也是最慢的一步                            
+      15 -                                                               
+      16 -拿室内装修效果图来举例。设计师在 3ds Max 或 Maya 里把房间建好模
+         -，摆好家具，贴上地板、墙面的材质，再打好灯光。到这一步，场景还 
+         -只是一堆模型和参数。要变成客户能看到的、照片一样的效果图，还要 
+         -经过"渲染"：渲染器根据光线、材质去计算每一个像素的颜色。       
+      17 -                                                               
+      18 -问题在于渲染非常慢。场景越复杂、分辨率越高、光线效果越真实，算 
+         -得就越久。如果是动画，每秒二十几帧，一段几十秒的动画就是上千张 
+         -图，每一张都要单独算。一台电脑慢慢算，可能要算好多天。         
+      19 -                                                               
+      20 -#### 渲染农场：很多台机器一起算                                
+      21 -                                                               
+      22 -解决的办法很直接：多找一些机器一起算。专门用来渲染的机器集中放 
+         -在一起，就叫渲染农场（render farm）。我们客户的机器很多是刀片服
+         -务器，一个机箱里插着很多块服务器板子，每一块就是一台独立的计算 
+         -机，每台机器上都装着 3ds Max、Maya 这样的渲染软件。在我们的软件
+         -里，这样的一台机器叫做一个"渲染节点"。                         
+      23 -                                                               
+      24 -但机器多了，新的问题就来了：                                   
+      25 -                                                               
+      26 -- 几十上百台机器，不可能一台一台去远程登录、手动打开 3ds Max、 
+         -手动点渲染；                                                   
+      27 -- 一个任务要拆成很多份（比如按帧拆），分到不同的机器上算，算完 
+         -还要把结果收回来；                                             
+      28 -- 有的机器忙，有的机器闲，任务该怎么分配；                     
+      29 -- 某台机器渲染到一半崩了、死机了，那一部分任务要能重新分给别的 
+         -机器；                                                         
+      30 -- 好几个用户同时提交任务，谁先谁后。                           
+      31 -                                                               
+      32 -#### 我们的软件做了什么                                        
+      33 -                                                               
+      34 -我们做的就是一套"渲染集群管理软件"。它的核心思路是：**把这一台 
+         -台机器作为一个集群来统一管理**，用户只需要把任务交给集群，剩下 
+         -的事交给软件。                                                 
+      35 -                                                               
+      36 -按我目前的理解，整个系统大概分成这几部分：                     
+      37 -                                                               
+      38 -1. **提交端**：用户在自己的电脑上，把做好的场景作为一个渲染任务
+         -提交上来，同时设置好要渲染哪些帧、输出到哪里等参数。           
+      39 -2. **管理端**：整个集群的"大脑"。它知道每个节点的状态，负责把任
+         -务拆开、排队、分配到空闲的节点上，并跟踪每一部分的进度。       
+      40 -3. **节点上的程序**：在每个渲染节点上常驻运行，接收分配过来的任
+         -务，调用本机的 3ds Max 或 Maya 去渲染，把进度、日志和结果汇报回
+         -去。                                                           
+     … +20 lines (ctrl+o to expand)
+  ⎿  Created _posts/2010-10-20-what-a-render-farm-manager-does.md +60
+       1 +---                                                            
+       2 +layout: post                                                   
+       3 +cover: false                                                   
+       4 +title:  渲染农场是什么，以及我们的渲染集群管理软件             
+       5 +date:   2010-10-30 22:00:00                                    
+       6 +tags: machine                                                  
+       7 +subclass: 'post tag-machine'                                   
+       8 +categories: 'hetao'                                            
+       9 +chinese: true                                                  
+      10 +---                                                            
+      11 +                                                               
+      12 +入职一个月了。这段时间除了读代码，花得最多的时间就是弄明白：我 
+         +们的客户是谁，他们遇到了什么问题，我们的软件到底帮他们解决了什 
+         +么。这篇文章把我目前的理解整理一下，可能有不准确的地方，以后理 
+         +解深了再修正。                                                 
+      13 +                                                               
+      14 +#### 渲染：最后一步，也是最慢的一步                            
+      15 +                                                               
+      16 +拿室内装修效果图来举例。设计师在 3ds Max 或 Maya 里把房间建好模
+         +，摆好家具，贴上地板、墙面的材质，再打好灯光。到这一步，场景还 
+         +只是一堆模型和参数。要变成客户能看到的、照片一样的效果图，还要 
+         +经过"渲染"：渲染器根据光线、材质去计算每一个像素的颜色。       
+      17 +                                                               
+      18 +问题在于渲染非常慢。场景越复杂、分辨率越高、光线效果越真实，算 
+         +得就越久。如果是动画，每秒二十几帧，一段几十秒的动画就是上千张 
+         +图，每一张都要单独算。一台电脑慢慢算，可能要算好多天。         
+      19 +                                                               
+      20 +#### 渲染农场：很多台机器一起算                                
+      21 +                                                               
+      22 +解决的办法很直接：多找一些机器一起算。专门用来渲染的机器集中放 
+         +在一起，就叫渲染农场（render farm）。我们客户的机器很多是刀片服
+         +务器，一个机箱里插着很多块服务器板子，每一块就是一台独立的计算 
+         +机，每台机器上都装着 3ds Max、Maya 这样的渲染软件。在我们的软件
+         +里，这样的一台机器叫做一个"渲染节点"。                         
+      23 +                                                               
+      24 +但机器多了，新的问题就来了：                                   
+      25 +                                                               
+      26 +- 几十上百台机器，不可能一台一台去远程登录、手动打开 3ds Max、 
+         +手动点渲染；                                                   
+      27 +- 一个任务要拆成很多份（比如按帧拆），分到不同的机器上算，算完 
+         +还要把结果收回来；                                             
+      28 +- 有的机器忙，有的机器闲，任务该怎么分配；                     
+      29 +- 某台机器渲染到一半崩了、死机了，那一部分任务要能重新分给别的 
+         +机器；                                                         
+      30 +- 好几个用户同时提交任务，谁先谁后。                           
+      31 +                                                               
+      32 +#### 我们的软件做了什么                                        
+      33 +                                                               
+      34 +我们做的就是一套"渲染集群管理软件"。它的核心思路是：**把这一台 
+         +台机器作为一个集群来统一管理**，用户只需要把任务交给集群，剩下 
+         +的事交给软件。                                                 
+      35 +                                                               
+      36 +按我目前的理解，整个系统大概分成这几部分：                     
+      37 +                                                               
+      38 +1. **提交端**：用户在自己的电脑上，把做好的场景作为一个渲染任务
+         +提交上来，同时设置好要渲染哪些帧、输出到哪里等参数。           
+      39 +2. **管理端**：整个集群的"大脑"。它知道每个节点的状态，负责把任
+         +务拆开、排队、分配到空闲的节点上，并跟踪每一部分的进度。       
+      40 +3. **节点上的程序**：在每个渲染节点上常驻运行，接收分配过来的任
+         +务，调用本机的 3ds Max 或 Maya 去渲染，把进度、日志和结果汇报回
+         +去。                                                           
+     … +20 lines (ctrl+o to expand)
+  ⎿  Deleted _posts/2010-12-30-three-months-of-real-programming.md -50
+       1 ----                                                            
+       2 -layout: post                                                   
+       3 -cover: false                                                   
+       4 -title:  工作三个月：从写作业到写真正的代码                     
+       5 -date:   2010-12-30 22:30:00                                    
+       6 -tags: machine                                                  
+       7 -subclass: 'post tag-machine'                                   
+       8 -categories: 'hetao'                                            
+       9 -chinese: true                                                  
+      10 ----                                                            
+      11 -                                                               
+      12 -2010 年最后两天了。从入职到现在差不多三个月，这段时间我从"读代 
+         -码、熟悉业务"慢慢过渡到了真正写代码、改代码。年底了，总结一下这
+         -三个月。                                                       
+      13 -                                                               
+      14 -#### 第一个感受：代码不是写给自己看的                          
+      15 -                                                               
+      16 -在学校写程序，能跑、结果对，就算完成了。代码写成什么样，只有自 
+         -己和老师看。                                                   
+      17 -                                                               
+      18 -工作之后完全不一样。我写的每一行代码，以后都会有人来读、来改， 
+         -很可能就是几个月后的我自己。一开始我改一个小问题，觉得改完能跑 
+         -就行，结果被同事指出：变量名起得太随意、一个函数里塞了太多东西 
+         -、和周围代码的风格也不一致。这些在学校从来没人要求过，但在一个 
+         -多人维护的项目里，它们和"程序能不能跑"一样重要。               
+      19 -                                                               
+      20 -#### 第二个感受：先看懂，再动手                                
+      21 -                                                               
+      22 -我们的软件用 C++ 写，界面用 Qt。代码量比我以前接触过的任何程序 
+         -都大，而且模块之间是有关联的：节点上的程序、管理端、监控界面， 
+         -改了一处，可能会影响到另一处。                                 
+      23 -                                                               
+      24 -我刚开始的毛病是太急，看到一个 bug，找到看起来出问题的那一行， 
+         -直接就改。有时候问题看似解决了，其实只是把症状掩盖掉，或者在别 
+         -的地方引出了新问题。后来我养成了一个习惯：动手之前，先把这段代 
+         -码的来龙去脉弄清楚，谁调用它、它又调用了谁、数据是从哪儿来的。 
+         -这样看起来慢，其实返工少了，反而更快。                         
+      25 -                                                               
+      26 -#### 第三个感受：C++ 比我想象的难                              
+      27 -                                                               
+      28 -大学里学过 C++，觉得自己还算会。真到了项目里才发现，书上的语法 
+         -知道，和在大项目里把 C++ 写对、写好，是两回事。                
+      29 -                                                               
+      30 -这三个月里踩到的、或者读代码时没看懂的地方，我都会去查资料、写 
+         -小程序验证，然后整理成笔记。几篇比较完整的放在了博客上：       
+      31 -                                                               
+      32 -- [Forward declaration in C++](/forward-declaration-in-cpp.html
+         -)：项目一大，头文件之间互相包含，编译慢不说，还容易出问题，前置
+         -声明就很重要；                                                 
+      33 -- [What's the problem with "using namespace std;"](/issues-with
+         --using-name-std.html)：为什么不要在头文件里写 `using namespace 
+         -std`；                                                         
+      34 -- [The Rule of Three](/the-rule-of-three.html)：类里管理了资源 
+         -，拷贝构造、赋值运算符、析构函数就要一起考虑；                 
+      35 -- [Why can templates only be implemented in the header file](/t
+         -emplate-only-be-implemented-in-header-file.html)：第一次遇到模 
+         -板的链接错误时，很是困惑了一阵；                               
+      36 -- [Split a String in C++](/split-string-in-cpp.html)：一个在别 
+         -的语言里很简单的需求，在 C++ 里却有好几种写法。                
+      37 -                                                               
+      38 -每弄懂一个问题，就感觉自己离"会写 C++"更近了一点。             
+      39 -                                                               
+      40 -#### 第四个感受：要敢问                                        
+     … +10 lines (ctrl+o to expand)
+  ⎿  Created _posts/2010-10-31-first-month-of-real-programming.md +50
+       1 +---                                                            
+       2 +layout: post                                                   
+       3 +cover: false                                                   
+       4 +title:  工作三个月：从写作业到写真正的代码                     
+       5 +date:   2010-12-30 22:30:00                                    
+       6 +tags: machine                                                  
+       7 +subclass: 'post tag-machine'                                   
+       8 +categories: 'hetao'                                            
+       9 +chinese: true                                                  
+      10 +---                                                            
+      11 +                                                               
+      12 +2010 年最后两天了。从入职到现在差不多三个月，这段时间我从"读代 
+         +码、熟悉业务"慢慢过渡到了真正写代码、改代码。年底了，总结一下这
+         +三个月。                                                       
+      13 +                                                               
+      14 +#### 第一个感受：代码不是写给自己看的                          
+      15 +                                                               
+      16 +在学校写程序，能跑、结果对，就算完成了。代码写成什么样，只有自 
+         +己和老师看。                                                   
+      17 +                                                               
+      18 +工作之后完全不一样。我写的每一行代码，以后都会有人来读、来改， 
+         +很可能就是几个月后的我自己。一开始我改一个小问题，觉得改完能跑 
+         +就行，结果被同事指出：变量名起得太随意、一个函数里塞了太多东西 
+         +、和周围代码的风格也不一致。这些在学校从来没人要求过，但在一个 
+         +多人维护的项目里，它们和"程序能不能跑"一样重要。               
+      19 +                                                               
+      20 +#### 第二个感受：先看懂，再动手                                
+      21 +                                                               
+      22 +我们的软件用 C++ 写，界面用 Qt。代码量比我以前接触过的任何程序 
+         +都大，而且模块之间是有关联的：节点上的程序、管理端、监控界面， 
+         +改了一处，可能会影响到另一处。                                 
+      23 +                                                               
+      24 +我刚开始的毛病是太急，看到一个 bug，找到看起来出问题的那一行， 
+         +直接就改。有时候问题看似解决了，其实只是把症状掩盖掉，或者在别 
+         +的地方引出了新问题。后来我养成了一个习惯：动手之前，先把这段代 
+         +码的来龙去脉弄清楚，谁调用它、它又调用了谁、数据是从哪儿来的。 
+         +这样看起来慢，其实返工少了，反而更快。                         
+      25 +                                                               
+      26 +#### 第三个感受：C++ 比我想象的难                              
+      27 +                                                               
+      28 +大学里学过 C++，觉得自己还算会。真到了项目里才发现，书上的语法 
+         +知道，和在大项目里把 C++ 写对、写好，是两回事。                
+      29 +                                                               
+      30 +这三个月里踩到的、或者读代码时没看懂的地方，我都会去查资料、写 
+         +小程序验证，然后整理成笔记。几篇比较完整的放在了博客上：       
+      31 +                                                               
+      32 +- [Forward declaration in C++](/forward-declaration-in-cpp.html
+         +)：项目一大，头文件之间互相包含，编译慢不说，还容易出问题，前置
+         +声明就很重要；                                                 
+      33 +- [What's the problem with "using namespace std;"](/issues-with
+         +-using-name-std.html)：为什么不要在头文件里写 `using namespace 
+         +std`；                                                         
+      34 +- [The Rule of Three](/the-rule-of-three.html)：类里管理了资源 
+         +，拷贝构造、赋值运算符、析构函数就要一起考虑；                 
+      35 +- [Why can templates only be implemented in the header file](/t
+         +emplate-only-be-implemented-in-header-file.html)：第一次遇到模 
+         +板的链接错误时，很是困惑了一阵；                               
+      36 +- [Split a String in C++](/split-string-in-cpp.html)：一个在别 
+         +的语言里很简单的需求，在 C++ 里却有好几种写法。                
+      37 +                                                               
+      38 +每弄懂一个问题，就感觉自己离"会写 C++"更近了一点。             
+      39 +                                                               
+      40 +#### 第四个感受：要敢问                                        
+     … +10 lines (ctrl+o to expand)
+
+● Files renamed. Now I'll fix the front matter and text, then rewrite post 3.
+
+● Update(_posts/2010-10-09-my-first-job-at-a-cloud-rendering-startup.md)
+  ⎿  Added 2 lines, removed 2 lines
+       3  cover: false
+       4  title:  毕业了，我加入了一家做云渲染的创业公司
+       5  date:   2010-10-09 21:30:00
+       6 -tags: human                                                    
+       7 -subclass: 'post tag-human'                                     
+       6 +tags: machine                                                  
+       7 +subclass: 'post tag-machine'                                   
+       8  categories: 'hetao'
+       9  chinese: true
+      10  ---
+
+● Update(_posts/2010-10-20-what-a-render-farm-manager-does.md)
+  ⎿  Added 1 line, removed 1 line
+      2  layout: post
+      3  cover: false
+      4  title:  渲染农场是什么，以及我们的渲染集群管理软件
+      5 -date:   2010-10-30 22:00:00                                     
+      5 +date:   2010-10-20 22:00:00                                     
+      6  tags: machine
+      7  subclass: 'post tag-machine'
+      8  categories: 'hetao'
+
+● Update(_posts/2010-10-20-what-a-render-farm-manager-does.md)
+  ⎿  Added 1 line, removed 1 line
+       9  chinese: true
+      10  ---
+      11 
+      12 -入职一个月了。这段时间除了读代码，花得最多的时间就是弄明白：我 
+         -们的客户是谁，他们遇到了什么问题，我们的软件到底帮他们解决了什 
+         -么。这篇文章把我目前的理解整理一下，可能有不准确的地方，以后理 
+         -解深了再修正。                                                 
+      12 +入职快三周了。这段时间除了读代码，花得最多的时间就是弄明白：我 
+         +们的客户是谁，他们遇到了什么问题，我们的软件到底帮他们解决了什 
+         +么。这篇文章把我目前的理解整理一下，可能有不准确的地方，以后理 
+         +解深了再修正。                                                 
+      13 
+      14  #### 渲染：最后一步，也是最慢的一步
+      15 
+
+● Write(_posts/2010-10-31-first-month-of-real-programming.md)
+  ⎿  Added 14 lines, removed 14 lines
+       1  ---
+       2  layout: post
+       3  cover: false
+       4 -title:  工作三个月：从写作业到写真正的代码                     
+       5 -date:   2010-12-30 22:30:00                                    
+       4 +title:  工作一个月：从写作业到写真正的代码                     
+       5 +date:   2010-10-31 22:30:00                                    
+       6  tags: machine
+       7  subclass: 'post tag-machine'
+       8  categories: 'hetao'
+       9  chinese: true
+      10  ---
+      11 
+      12 -2010 年最后两天了。从入职到现在差不多三个月，这段时间我从"读代 
+         -码、熟悉业务"慢慢过渡到了真正写代码、改代码。年底了，总结一下这
+         -三个月。                                                       
+      12 +10 月的最后一天。入职一个月，我从"读代码、熟悉业务"慢慢过渡到了
+         +真正写代码、改代码。趁月底，总结一下这一个月。                 
+      13 
+      14  #### 第一个感受：代码不是写给自己看的
+      15 
+     ...
+      27 
+      28  大学里学过 C++，觉得自己还算会。真到了项目里才发现，书上的语法
+          知道，和在大项目里把 C++ 写对、写好，是两回事。
+      29 
+      30 -这三个月里踩到的、或者读代码时没看懂的地方，我都会去查资料、写 
+         -小程序验证，然后整理成笔记。几篇比较完整的放在了博客上：       
+      30 +这一个月里，读代码时没看懂、或者自己写的时候踩到的地方，已经攒 
+         +了一长串：                                                     
+      31 
+      32 -- [Forward declaration in C++](/forward-declaration-in-cpp.html
+         -)：项目一大，头文件之间互相包含，编译慢不说，还容易出问题，前置
+         -声明就很重要；                                                 
+      33 -- [What's the problem with "using namespace std;"](/issues-with
+         --using-name-std.html)：为什么不要在头文件里写 `using namespace 
+         -std`；                                                         
+      34 -- [The Rule of Three](/the-rule-of-three.html)：类里管理了资源 
+         -，拷贝构造、赋值运算符、析构函数就要一起考虑；                 
+      35 -- [Why can templates only be implemented in the header file](/t
+         -emplate-only-be-implemented-in-header-file.html)：第一次遇到模 
+         -板的链接错误时，很是困惑了一阵；                               
+      36 -- [Split a String in C++](/split-string-in-cpp.html)：一个在别 
+         -的语言里很简单的需求，在 C++ 里却有好几种写法。                
+      32 +- 为什么这里只写了一句 `class Foo;`，而不是直接 `#include` 头文
+         +件？                                                           
+      33 +- 为什么同事说不要在头文件里写 `using namespace std`？         
+      34 +- 一个类里管理了资源，拷贝构造、赋值运算符、析构函数要怎么配合 
+         +？                                                             
+      35 +- 模板的实现为什么都放在头文件里，放到 `.cpp` 里就链接报错？   
+      36 +- 拆分一个字符串，在别的语言里一行就搞定，C++ 里该怎么写？     
+      37 
+      38 -每弄懂一个问题，就感觉自己离"会写 C++"更近了一点。             
+      38 +这些问题我打算一个一个查资料、写小程序验证，然后整理成笔记放到 
+         +博客上。每弄懂一个，就离"会写 C++"更近一点。                   
+      39 
+      40  #### 第四个感受：要敢问
+      41 
+      42  小公司最大的好处，是遇到问题可以直接找写那段代码的人。一开始我
+          总不好意思问，怕问的问题太简单，自己闷头查半天。后来发现，有些
+          问题是项目里的历史原因，代码里根本看不出来，同事一句话就能说清
+          楚。当然，问之前要先自己想过、查过，把问题说清楚。这一点我还在
+          练习。
+      43 
+      44 -#### 2011 年的计划                                             
+      44 +#### 接下来                                                    
+      45 
+      46 -- 能独立负责一个完整的功能，而不只是修修补补；                 
+      47 -- 继续把 C++ 和 Qt 学扎实，坚持把学到的东西写成博客；          
+      46 +- 尽快能独立负责一个完整的小功能，而不只是修修补补；           
+      47 +- 把上面那串 C++ 问题弄明白，写成博客；                        
+      48  - 对渲染这个领域了解得更深一些，至少能像熟悉代码一样熟悉客户用
+          的 3ds Max 和 Maya。
+      49 
+      50 -第一份工作的第一年就这样过去了，虽然只有三个月，但感觉学到的东 
+         -西比大学最后一年还多。2011 年，继续加油。                      
+      50 +第一份工作的第一个月就这样过去了，感觉学到的东西比大学最后一年 
+         +还多。继续加油。                                               
+
+● Edits done. I'll rebuild and check that the three posts appear in order,
+  before 2010-11-02, all tagged machine.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Build is clean and the old 12-30 page is gone. I'll commit with "update" and
+  push to blog-2010.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Update(~/obsidian/Workspace/blog/02-career-backfill.md)
+  ⎿  Added 4 lines, removed 4 lines
+      75 
+      76  Tao asked to restart the career backfill from 2010, **written i
+          n Chinese**, in a plain style like a fresh graduate's blog at t
+          he time.
+      77 
+      78 -- 2010 ✅ drafted (branch `blog-2010`, commit 2951f7d, not yet 
+         -merged or published):                                          
+      79 -  - 2010-10-09 毕业了，我加入了一家做云渲染的创业公司 (human)  
+      80 -  - 2010-10-30 渲染农场是什么，以及我们的渲染集群管理软件 (mach
+         -ine)                                                           
+      81 -  - 2010-12-30 工作三个月：从写作业到写真正的代码 (machine; lin
+         -ks the five existing 2010 C++ posts)                           
+      78 +- 2010 ✅ drafted (branch `blog-2010`, commit f6e4998, not yet 
+         +merged or published). All tagged machine, all dated before the 
+         +existing C++ posts (which start 2010-11-02), per Tao:          
+      79 +  - 2010-10-09 毕业了，我加入了一家做云渲染的创业公司          
+      80 +  - 2010-10-20 渲染农场是什么，以及我们的渲染集群管理软件      
+      81 +  - 2010-10-31 工作一个月：从写作业到写真正的代码 (lists the C+
+         ++ questions that the Nov–Dec C++ posts later answer)           
+      82  - Next: 2011, waiting for Tao's account.
+
+● 按你说的改好了：3 篇都移到了已有 C++ 博文（从 2010-11-02
+  开始）之前，标签也都改成了 machine。重新构建通过，3 个页面都正常生成，原来 12
+  月那篇的旧页面已经去掉。新的提交 f6e4998（提交信息为 "update"）已推送到
+  blog-2010 分支，还没有发布。
+
+  ┌────────────┬─────────────────────────────────────────────────────────────┐
+  │    日期    │                            标题                             │
+  ├────────────┼─────────────────────────────────────────────────────────────┤
+  │ 2010-10-09 │ 毕业了，我加入了一家做云渲染的创业公司                      │
+  ├────────────┼─────────────────────────────────────────────────────────────┤
+  │ 2010-10-20 │ 渲染农场是什么，以及我们的渲染集群管理软件（开头改为“入职快 │
+  │            │ 三周了”）                                                   │
+  ├────────────┼─────────────────────────────────────────────────────────────┤
+  │ 2010-10-31 │ 工作一个月：从写作业到写真正的代码（原来是 12-30            │
+  │            │ 的“工作三个月”）                                            │
+  └────────────┴─────────────────────────────────────────────────────────────┘
+
+  第 3 篇提前到 10 月底，所以内容也跟着改了：
+  - 不再写成年底总结，也删掉了 2011 年的计划。
+  - 原来链接到 5 篇 C++ 博文的那一段，改成了入职一个月攒下的 5 个 C++
+    问题：前置声明、头文件里的 using namespace std、三法则、模板为什么只能写在头
+    文件里、拆分字符串。结尾写“打算整理成博客”，正好引出 11、12 月那几篇 C++
+    文章。
+
+  Obsidian 里的 02-career-backfill.md 也同步更新了。
+
+  上次请你核对的几处还没有确认：第 2 篇里软件的四个组成部分、文中的小故事、“三位
+  北大毕业的硕士”这个说法。确认没问题就说“发布”，我会把它合进
+  source，构建后发布到 master。
+
+  result: 2010 年 3 篇中文博文已改为 10-09、10-20、10-31（都在 C++
+  博文之前），标签都是 machine，已推送到 blog-2010（f6e4998），等你说“发布”。
+
+✻ Cogitated for 49s · done Tuesday 3:38 PM
+
+❯ 这两三篇的前两篇标题不太好。第一篇的标题可以写成：初入创业公司，第二篇标题可  
+  以改为《初识渲染集群管理软件》。按我的写作习惯，我是不可能写这么长标题的      
+
+● You want shorter titles: "初入创业公司" for the first post and
+  "初识渲染集群管理软件" for the second. I'll change both.
+
+● Bash(sed -i 's/^title:  毕业了，我加入了一家做云渲染的创业公司$/title:
+      初入创业公司/'
+      _posts/2010-10-09-my-first-job-at-a-cloud-rendering-startup.md && sed -i
+      's/^title:  渲染农场是什么，以及我们的渲染集群管…)
+  ⎿  title:  工作一个月：从写作业到写真正的代码
+     title:  初入创业公司
+     title:  初识渲染集群管理软件
+  ⎿  Updated _posts/2010-10-09-my-first-job-at-a-cloud-rendering-startup.md
+     +1 -1
+      1  ---
+      2  layout: post
+      3  cover: false
+      4 -title:  毕业了，我加入了一家做云渲染的创业公司                  
+      4 +title:  初入创业公司                                            
+      5  date:   2010-10-09 21:30:00
+      6  tags: machine
+      7  subclass: 'post tag-machine'
+  ⎿  Updated _posts/2010-10-20-what-a-render-farm-manager-does.md +1 -1
+      1  ---
+      2  layout: post
+      3  cover: false
+      4 -title:  渲染农场是什么，以及我们的渲染集群管理软件              
+      4 +title:  初识渲染集群管理软件                                    
+      5  date:   2010-10-20 22:00:00
+      6  tags: machine
+      7  subclass: 'post tag-machine'
+● Both titles are changed. I'll rebuild to confirm, then commit and push.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Update(~/obsidian/Workspace/blog/02-career-backfill.md)
+  ⎿  Added 2 lines, removed 2 lines
+      76  Tao asked to restart the career backfill from 2010, **written i
+          n Chinese**, in a plain style like a fresh graduate's blog at t
+          he time.
+      77 
+      78  - 2010 ✅ drafted (branch `blog-2010`, commit f6e4998, not yet
+          merged or published). All tagged machine, all dated before the
+          existing C++ posts (which start 2010-11-02), per Tao:
+      79 -  - 2010-10-09 毕业了，我加入了一家做云渲染的创业公司          
+      80 -  - 2010-10-20 渲染农场是什么，以及我们的渲染集群管理软件      
+      79 +  - 2010-10-09 初入创业公司                                    
+      80 +  - 2010-10-20 初识渲染集群管理软件                            
+      81    - 2010-10-31 工作一个月：从写作业到写真正的代码 (lists the C+
+          + questions that the Nov–Dec C++ posts later answer)
+      82  - Next: 2011, waiting for Tao's account.
+
+  Wrote 1 memory (ctrl+o to expand)
+
+● 前两篇的标题改好了：
+  - 2010-10-09 《初入创业公司》
+  - 2010-10-20 《初识渲染集群管理软件》
+
+  重新构建后，页面标题已经是新的。新提交 384c70b 已推送到 blog-2010
+  分支，还没有发布。我也记下了你写短标题的习惯，后面的文章都按这个来。
+
+  第三篇现在叫《工作一个月：从写作业到写真正的代码》，也是这种长标题。要不要一起
+  改成《工作第一个月》或《开始写真正的代码》？你也可以直接给我一个。
+
+  标题定下来后说一声“发布”，我就合进 source 分支，构建后发布到 master。
+
+  result: 前两篇标题已改为《初入创业公司》和《初识渲染集群管理软件》，已推送到
+  blog-2010（384c70b）；第三篇标题等你定，之后再发布。
+
+✻ Cooked for 23s · done Tuesday 4:41 PM
+
+❯ 第三篇的题目可以                                                              
+
+● 好的，第三篇保留《工作一个月：从写作业到写真正的代码》，不改。现在 2010 年的 3
+  篇标题都定了：
+
+  - 10-09 《初入创业公司》
+  - 10-20 《初识渲染集群管理软件》
+  - 10-31 《工作一个月：从写作业到写真正的代码》
+
+  都在 blog-2010 分支（384c70b），还没有发布。
+
+  有两件事等你来定：
+  1. 是否发布。说一声“发布”，我就把它合进 source，构建后发布到
+     master。发布前你可以再看一眼我按常理补写的部分：第 2
+     篇里软件的四个组成部分，还有“三位北大毕业的硕士”这个说法。
+  2. 2011 年。可以开始讲了，也告诉我这一年写几篇。可以讲讲你做了集群管理软件的哪
+     部分、有没有印象深刻的 bug、当时为什么集中写 C++ 基础的文章。
+
+  result: 第三篇标题保留不变，2010 年 3 篇定稿在
+  blog-2010（384c70b），等你说“发布”或开始讲 2011 年。
+
+✻ Baked for 5s · done Tuesday 4:43 PM
+
+● Remote Control disconnected — Remote Control server rejected the 
+  request (HTTP 403) — run /remote-control to retry

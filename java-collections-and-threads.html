@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!-- [[! Document Settings ]] -->
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- [[! Page Meta ]] -->
+    <title>Java 集合与多线程：读调度程序时补的课</title>
+    <meta name="description" content="与机器，人，神共舞 - 编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="shortcut icon" href="/assets/images/favicon.ico" >
+
+    <!-- [[! Styles'n'Scripts ]] -->
+    <link rel="stylesheet" type="text/css" href="/assets/css/screen.css" />
+    <link rel="stylesheet" type="text/css"
+          href="//fonts.googleapis.com/css?family=Merriweather:300,700,700italic,300italic|Open+Sans:700,400" />
+    <link rel="stylesheet" type="text/css" href="/assets/css/syntax.css" />
+    
+    <!-- [[! Ghost outputs important style and meta data with this tag ]] -->
+        <link rel="canonical" href="/" />
+    <meta name="referrer" content="origin" />
+    <link rel="next" href="/page2/" />
+
+    <meta property="og:site_name" content="与机器，人，神共舞" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="与机器，人，神共舞" />
+    <meta property="og:description" content="编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景" />
+    <meta property="og:url" content="/" />
+    <meta property="og:image" content="/assets/images/cover1.jpg" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="与机器，人，神共舞" />
+    <meta name="twitter:description" content="编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景" />
+    <meta name="twitter:url" content="/" />
+    <meta name="twitter:image:src" content="/assets/images/cover1.jpg" />
+
+    <script type="application/ld+json">
+{
+    "@context": "http://schema.org",
+    "@type": "Website",
+    "publisher": "Tao's Page",
+    "url": "/",
+    "image": "/assets/images/cover1.jpg",
+    "description": "编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景"
+}
+    </script>
+
+    <meta name="generator" content="Jekyll 3.0.0" />
+    <link rel="alternate" type="application/rss+xml" title="与机器，人，神共舞" href="/rss.xml" />
+
+</head>
+<body class="home-template nav-closed">
+
+    <div class="nav">
+    <h3 class="nav-title">Menu</h3>
+    <a href="#" class="nav-close">
+        <span class="hidden">Close</span>
+    </a>
+    <ul>
+        <li class="nav-home " role="presentation"><a href="/">Home</a></li>
+        <li class="nav-about " role="presentation"><a href="/about.html">About</a></li>
+        <li class="nav-fables " role="presentation"><a href="/tag/machine/">Machine</a></li>
+        <li class="nav-speeches " role="presentation"><a href="/tag/human/">Human</a></li>
+        <li class="nav-fiction " role="presentation"><a href="/tag/god/">God</a></li>
+        <li class="nav-author " role="presentation"><a href="/author/hetao/">Author</a></li>
+    </ul>
+    <a class="subscribe-button icon-feed" href="/vocab.html">Apps</a>
+</div>
+<span class="nav-cover"></span>
+
+
+    <div class="site-wrapper">
+
+        <!-- [[! Everything else gets inserted here ]] -->
+        <!-- default -->
+
+<!-- The comment above "< default" means - insert everything in this file into -->
+    <!-- the [body] of the default.hbs template, which contains our header/footer. -->
+
+<!-- Everything inside the #post tags pulls data from the post -->
+<!-- #post -->
+
+<header class="main-header post-head no-cover">
+    <nav class="main-nav  clearfix">
+        
+        
+    </nav>
+</header>
+
+<main class="content" role="main">
+
+    <article class="post tag-machine">
+
+        <header class="post-header">
+            <h1 class="post-title">Java 集合与多线程：读调度程序时补的课</h1>
+            <section class="post-meta">
+            <!-- <a href='/'>Tao He</a> -->
+
+            
+            <time class="post-date" datetime="2011-01-12">12 Jan 2011</time>
+                <!-- [[tags prefix=" on "]] -->
+                
+                on
+                
+                    
+                       <a href='/tag/machine'>Machine</a>
+                    
+                
+                
+            </section>
+        </header>
+
+        <section class="post-content">
+
+            <p>调度程序要做的事情，说简单也简单：维护一个任务队列和一份节点列表，看哪个节点空闲，就把任务派过去；同时不断接收节点汇报的状态。但真读进去，发现它几乎全是<strong>集合</strong>和<strong>多线程</strong>。这两块我都只在书上见过，这几天边读边补课，整理一下。</p>
+
+<h4 id="常用的几个集合">常用的几个集合</h4>
+
+<p>调度程序里用得最多的是这几个：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>类</th>
+      <th>特点</th>
+      <th>调度程序里的用途</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">ArrayList</code></td>
+      <td>数组实现，按下标访问快</td>
+      <td>一次查询返回的节点列表</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">LinkedList</code></td>
+      <td>链表实现，头尾增删快</td>
+      <td>早期的任务队列</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">HashMap</code></td>
+      <td>按 key 查找，O(1)</td>
+      <td>节点名 → 节点信息</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">HashSet</code></td>
+      <td>不重复的集合</td>
+      <td>正在运行的任务 ID</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>用 C++ 来对照：<code class="language-plaintext highlighter-rouge">ArrayList</code> ≈ <code class="language-plaintext highlighter-rouge">std::vector</code>，<code class="language-plaintext highlighter-rouge">LinkedList</code> ≈ <code class="language-plaintext highlighter-rouge">std::list</code>，<code class="language-plaintext highlighter-rouge">HashMap</code> 大致相当于 <code class="language-plaintext highlighter-rouge">std::map</code>，只不过是哈希实现，不排序。</p>
+
+<p>Java 的集合里只能放对象，不能放 <code class="language-plaintext highlighter-rouge">int</code>，所以会看到 <code class="language-plaintext highlighter-rouge">List&lt;Integer&gt;</code>，<code class="language-plaintext highlighter-rouge">int</code> 会被自动装箱成 <code class="language-plaintext highlighter-rouge">Integer</code>（上一篇说的 <code class="language-plaintext highlighter-rouge">==</code> 坑就和这个有关）。</p>
+
+<h4 id="第一个坑一边遍历一边删除">第一个坑：一边遍历一边删除</h4>
+
+<p>调度程序里有一段逻辑：遍历节点列表，把长时间没有心跳的节点删掉。我照着写了一个测试，结果直接抛 <code class="language-plaintext highlighter-rouge">ConcurrentModificationException</code>：</p>
+
+<div class="language-java highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">for</span> <span class="o">(</span><span class="nc">Node</span> <span class="n">node</span> <span class="o">:</span> <span class="n">nodes</span><span class="o">)</span> <span class="o">{</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">node</span><span class="o">.</span><span class="na">isTimeout</span><span class="o">())</span> <span class="o">{</span>
+        <span class="n">nodes</span><span class="o">.</span><span class="na">remove</span><span class="o">(</span><span class="n">node</span><span class="o">);</span>    <span class="c1">// 抛异常</span>
+    <span class="o">}</span>
+<span class="o">}</span>
+</code></pre></div></div>
+
+<p>增强 for 循环底层用的是迭代器，在遍历过程中直接改集合，迭代器会发现集合被改过，就抛异常。正确的写法是用迭代器自己的 <code class="language-plaintext highlighter-rouge">remove()</code>：</p>
+
+<div class="language-java highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">Iterator</span><span class="o">&lt;</span><span class="nc">Node</span><span class="o">&gt;</span> <span class="n">it</span> <span class="o">=</span> <span class="n">nodes</span><span class="o">.</span><span class="na">iterator</span><span class="o">();</span>
+<span class="k">while</span> <span class="o">(</span><span class="n">it</span><span class="o">.</span><span class="na">hasNext</span><span class="o">())</span> <span class="o">{</span>
+    <span class="nc">Node</span> <span class="n">node</span> <span class="o">=</span> <span class="n">it</span><span class="o">.</span><span class="na">next</span><span class="o">();</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">node</span><span class="o">.</span><span class="na">isTimeout</span><span class="o">())</span> <span class="o">{</span>
+        <span class="n">it</span><span class="o">.</span><span class="na">remove</span><span class="o">();</span>
+    <span class="o">}</span>
+<span class="o">}</span>
+</code></pre></div></div>
+
+<p>这和 C++ 里 <code class="language-plaintext highlighter-rouge">vector</code> 一边遍历一边 <code class="language-plaintext highlighter-rouge">erase</code> 导致迭代器失效是一个道理，只是 Java 会直接报错，C++ 可能悄悄出错。</p>
+
+<h4 id="第二个坑多个线程共享一个-hashmap">第二个坑：多个线程共享一个 HashMap</h4>
+
+<p>调度程序里至少有这几类线程同时在跑：</p>
+
+<ul>
+  <li>接收节点心跳、更新节点状态的线程；</li>
+  <li>从任务队列里取任务、派发给节点的线程；</li>
+  <li>处理管理界面请求的线程（就是我写的 GWT RPC 那边过来的）。</li>
+</ul>
+
+<p>它们都会读写”节点名 → 节点信息”这张表。<code class="language-plaintext highlighter-rouge">HashMap</code> 不是线程安全的，多个线程同时写，轻则数据错乱，重则在扩容时死循环（据说出过 CPU 100% 的问题）。</p>
+
+<p>解决办法有两种：</p>
+
+<div class="language-java highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// 1. 用 synchronized 包一层</span>
+<span class="nc">Map</span><span class="o">&lt;</span><span class="nc">String</span><span class="o">,</span> <span class="nc">Node</span><span class="o">&gt;</span> <span class="n">nodes</span> <span class="o">=</span> <span class="nc">Collections</span><span class="o">.</span><span class="na">synchronizedMap</span><span class="o">(</span><span class="k">new</span> <span class="nc">HashMap</span><span class="o">&lt;</span><span class="nc">String</span><span class="o">,</span> <span class="nc">Node</span><span class="o">&gt;());</span>
+
+<span class="c1">// 2. 用 java.util.concurrent 里的并发集合</span>
+<span class="nc">Map</span><span class="o">&lt;</span><span class="nc">String</span><span class="o">,</span> <span class="nc">Node</span><span class="o">&gt;</span> <span class="n">nodes</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">ConcurrentHashMap</span><span class="o">&lt;</span><span class="nc">String</span><span class="o">,</span> <span class="nc">Node</span><span class="o">&gt;();</span>
+</code></pre></div></div>
+
+<p>我们代码里用的是第二种。<code class="language-plaintext highlighter-rouge">ConcurrentHashMap</code> 内部分段加锁，读写并发性能比整体加一把锁好很多。</p>
+
+<p>需要注意的是，即便用了并发集合，<strong>“先判断再操作”这种组合动作依然不是原子的</strong>：</p>
+
+<div class="language-java highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">if</span> <span class="o">(!</span><span class="n">nodes</span><span class="o">.</span><span class="na">containsKey</span><span class="o">(</span><span class="n">name</span><span class="o">))</span> <span class="o">{</span>
+    <span class="n">nodes</span><span class="o">.</span><span class="na">put</span><span class="o">(</span><span class="n">name</span><span class="o">,</span> <span class="n">node</span><span class="o">);</span>       <span class="c1">// 两个线程可能都走到这里</span>
+<span class="o">}</span>
+</code></pre></div></div>
+
+<p>应该用它提供的原子方法：</p>
+
+<div class="language-java highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">nodes</span><span class="o">.</span><span class="na">putIfAbsent</span><span class="o">(</span><span class="n">name</span><span class="o">,</span> <span class="n">node</span><span class="o">);</span>
+</code></pre></div></div>
+
+<h4 id="任务队列blockingqueue">任务队列：BlockingQueue</h4>
+
+<p>早期的任务队列是一个 <code class="language-plaintext highlighter-rouge">LinkedList</code> 加 <code class="language-plaintext highlighter-rouge">synchronized</code>、<code class="language-plaintext highlighter-rouge">wait()</code>、<code class="language-plaintext highlighter-rouge">notify()</code> 自己实现的，读起来很费劲。后来改成了 <code class="language-plaintext highlighter-rouge">BlockingQueue</code>：</p>
+
+<div class="language-java highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">BlockingQueue</span><span class="o">&lt;</span><span class="nc">RenderTask</span><span class="o">&gt;</span> <span class="n">queue</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">LinkedBlockingQueue</span><span class="o">&lt;</span><span class="nc">RenderTask</span><span class="o">&gt;();</span>
+
+<span class="c1">// 提交任务的一方</span>
+<span class="n">queue</span><span class="o">.</span><span class="na">put</span><span class="o">(</span><span class="n">task</span><span class="o">);</span>
+
+<span class="c1">// 派发任务的线程</span>
+<span class="k">while</span> <span class="o">(</span><span class="n">running</span><span class="o">)</span> <span class="o">{</span>
+    <span class="nc">RenderTask</span> <span class="n">task</span> <span class="o">=</span> <span class="n">queue</span><span class="o">.</span><span class="na">take</span><span class="o">();</span>   <span class="c1">// 队列空的时候会阻塞等待</span>
+    <span class="n">dispatch</span><span class="o">(</span><span class="n">task</span><span class="o">);</span>
+<span class="o">}</span>
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">take()</code> 在队列为空时自动阻塞，有新任务进来就被唤醒。经典的生产者-消费者模型，不用自己写一行 <code class="language-plaintext highlighter-rouge">wait/notify</code>。</p>
+
+<h4 id="线程池executorservice">线程池：ExecutorService</h4>
+
+<p>给节点发命令、处理汇报这些零碎的工作，代码里没有每次 <code class="language-plaintext highlighter-rouge">new Thread()</code>，而是放进线程池：</p>
+
+<div class="language-java highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">ExecutorService</span> <span class="n">pool</span> <span class="o">=</span> <span class="nc">Executors</span><span class="o">.</span><span class="na">newFixedThreadPool</span><span class="o">(</span><span class="mi">8</span><span class="o">);</span>
+<span class="n">pool</span><span class="o">.</span><span class="na">submit</span><span class="o">(</span><span class="k">new</span> <span class="nc">Runnable</span><span class="o">()</span> <span class="o">{</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">run</span><span class="o">()</span> <span class="o">{</span>
+        <span class="n">sendCommand</span><span class="o">(</span><span class="n">node</span><span class="o">,</span> <span class="n">command</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">});</span>
+</code></pre></div></div>
+
+<p>线程创建和销毁是有开销的，节点一多，每次开新线程很快就扛不住。线程池可以控制同时在跑的线程数量，也方便在程序退出时统一 <code class="language-plaintext highlighter-rouge">shutdown()</code>。</p>
+
+<h4 id="小结">小结</h4>
+
+<ul>
+  <li>集合：<code class="language-plaintext highlighter-rouge">ArrayList</code>、<code class="language-plaintext highlighter-rouge">LinkedList</code>、<code class="language-plaintext highlighter-rouge">HashMap</code>、<code class="language-plaintext highlighter-rouge">HashSet</code> 先用熟；</li>
+  <li>遍历时删除要用 <code class="language-plaintext highlighter-rouge">Iterator.remove()</code>；</li>
+  <li>多线程共享的集合用 <code class="language-plaintext highlighter-rouge">ConcurrentHashMap</code> 这类并发集合，组合操作用原子方法；</li>
+  <li>任务队列用 <code class="language-plaintext highlighter-rouge">BlockingQueue</code>，后台工作用线程池。</li>
+</ul>
+
+<p><code class="language-plaintext highlighter-rouge">java.util.concurrent</code> 这个包比想象的要大，这次只是用到什么学什么，以后还要系统地看一看。另外读调度程序时一直在想：节点那边的 C++ 程序收到这些命令之后是怎么处理的？接下来也该回头补补 C++ 了。</p>
+
+
+        </section>
+
+        <footer class="post-footer">
+
+            <!-- Everything inside the #author tags pulls data from the author -->
+            <!-- #author-->
+            
+
+            <!-- Add Disqus Comments -->
+            
+
+        </footer>
+
+    </article>
+
+</main>
+
+<aside class="read-next">
+
+    <!-- [[! next_post ]] -->
+    
+        <a class="read-next-story no-cover" href="/const-in-cpp">
+            <section class="post">
+                <h2>C++ 中的 const：哪里该加，为什么要加</h2>
+                <p>读了一阵子 Java 之后，再回头去看节点程序的 C++ 代码，第一个感觉是：**`const` 真多**。参数里有、成员函数后面有、指针前后都有。Java 里几乎不用考虑这些（`final` 用得也不多），C++ 里却到处都是。查了些资料，把 `const` 的几种用法整理一下。 #### 1. const 变量...</p>
+            </section>
+        </a>
+    
+    <!-- [[! /next_post ]] -->
+    <!-- [[! prev_post ]] -->
+    
+        <a class="read-next-story prev no-cover" href="/from-cpp-to-java">
+            <section class="post">
+                <h2>从 C++ 到 Java：几个需要转过来的弯</h2>
+                <p>写了三个月 GWT，其实一直在写 Java，只不过是”被编译成 JavaScript 的 Java”。最近开始认真读调度程序的代码，那是真正跑在 JVM 上的 Java。大学里学的主要是 C/C++，Java 只是选修过，所以读的时候总是不自觉地拿 C++ 去套，结果好几次理解错。把这几个”弯”记一下。 1. Java...</p>
+            </section>
+        </a>
+    
+    <!-- [[! /prev_post ]] -->
+</aside>
+
+<!-- /post -->
+
+
+        <footer class="site-footer clearfix">
+          <section class="copyright"><a href="/">与机器，人，神共舞</a> &copy; 2026</section>
+        </footer>
+    </div>
+    <!-- [[! Ghost outputs important scripts and data with this tag ]] -->
+    <script type="text/javascript" src="https://code.jquery.com/jquery-1.11.3.min.js"></script>
+    <!-- [[! The main JavaScript file for Casper ]] -->
+    <script type="text/javascript" src="/assets/js/jquery.fitvids.js"></script>
+    <script type="text/javascript" src="/assets/js/index.js"></script>
+
+    <!-- Add Google Analytics  -->
+        <!-- Google Analytics Tracking code -->
+     <script>
+	    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+	    ga('create', 'UA-78960009-1', 'auto');
+	    ga('send', 'pageview');
+
+     </script>
+   
+</body>
+</html>

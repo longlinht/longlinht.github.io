@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!-- [[! Document Settings ]] -->
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- [[! Page Meta ]] -->
+    <title>从 C++ 到 Java：几个需要转过来的弯</title>
+    <meta name="description" content="与机器，人，神共舞 - 编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="shortcut icon" href="/assets/images/favicon.ico" >
+
+    <!-- [[! Styles'n'Scripts ]] -->
+    <link rel="stylesheet" type="text/css" href="/assets/css/screen.css" />
+    <link rel="stylesheet" type="text/css"
+          href="//fonts.googleapis.com/css?family=Merriweather:300,700,700italic,300italic|Open+Sans:700,400" />
+    <link rel="stylesheet" type="text/css" href="/assets/css/syntax.css" />
+    
+    <!-- [[! Ghost outputs important style and meta data with this tag ]] -->
+        <link rel="canonical" href="/" />
+    <meta name="referrer" content="origin" />
+    <link rel="next" href="/page2/" />
+
+    <meta property="og:site_name" content="与机器，人，神共舞" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="与机器，人，神共舞" />
+    <meta property="og:description" content="编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景" />
+    <meta property="og:url" content="/" />
+    <meta property="og:image" content="/assets/images/cover1.jpg" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="与机器，人，神共舞" />
+    <meta name="twitter:description" content="编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景" />
+    <meta name="twitter:url" content="/" />
+    <meta name="twitter:image:src" content="/assets/images/cover1.jpg" />
+
+    <script type="application/ld+json">
+{
+    "@context": "http://schema.org",
+    "@type": "Website",
+    "publisher": "Tao's Page",
+    "url": "/",
+    "image": "/assets/images/cover1.jpg",
+    "description": "编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景"
+}
+    </script>
+
+    <meta name="generator" content="Jekyll 3.0.0" />
+    <link rel="alternate" type="application/rss+xml" title="与机器，人，神共舞" href="/rss.xml" />
+
+</head>
+<body class="home-template nav-closed">
+
+    <div class="nav">
+    <h3 class="nav-title">Menu</h3>
+    <a href="#" class="nav-close">
+        <span class="hidden">Close</span>
+    </a>
+    <ul>
+        <li class="nav-home " role="presentation"><a href="/">Home</a></li>
+        <li class="nav-about " role="presentation"><a href="/about.html">About</a></li>
+        <li class="nav-fables " role="presentation"><a href="/tag/machine/">Machine</a></li>
+        <li class="nav-speeches " role="presentation"><a href="/tag/human/">Human</a></li>
+        <li class="nav-fiction " role="presentation"><a href="/tag/god/">God</a></li>
+        <li class="nav-author " role="presentation"><a href="/author/hetao/">Author</a></li>
+    </ul>
+    <a class="subscribe-button icon-feed" href="/vocab.html">Apps</a>
+</div>
+<span class="nav-cover"></span>
+
+
+    <div class="site-wrapper">
+
+        <!-- [[! Everything else gets inserted here ]] -->
+        <!-- default -->
+
+<!-- The comment above "< default" means - insert everything in this file into -->
+    <!-- the [body] of the default.hbs template, which contains our header/footer. -->
+
+<!-- Everything inside the #post tags pulls data from the post -->
+<!-- #post -->
+
+<header class="main-header post-head no-cover">
+    <nav class="main-nav  clearfix">
+        
+        
+    </nav>
+</header>
+
+<main class="content" role="main">
+
+    <article class="post tag-machine">
+
+        <header class="post-header">
+            <h1 class="post-title">从 C++ 到 Java：几个需要转过来的弯</h1>
+            <section class="post-meta">
+            <!-- <a href='/'>Tao He</a> -->
+
+            
+            <time class="post-date" datetime="2011-01-09">09 Jan 2011</time>
+                <!-- [[tags prefix=" on "]] -->
+                
+                on
+                
+                    
+                       <a href='/tag/machine'>Machine</a>
+                    
+                
+                
+            </section>
+        </header>
+
+        <section class="post-content">
+
+            <p>写了三个月 GWT，其实一直在写 Java，只不过是”被编译成 JavaScript 的 Java”。最近开始认真读调度程序的代码，那是真正跑在 JVM 上的 Java。大学里学的主要是 C/C++，Java 只是选修过，所以读的时候总是不自觉地拿 C++ 去套，结果好几次理解错。把这几个”弯”记一下。</p>
+
+<h4 id="1-java-里的引用更像-c-的指针">1. Java 里的”引用”更像 C++ 的指针</h4>
+
+<p>Java 里除了 <code class="language-plaintext highlighter-rouge">int</code>、<code class="language-plaintext highlighter-rouge">long</code>、<code class="language-plaintext highlighter-rouge">boolean</code> 这些基本类型，其他变量存的都是对象的引用。但这个”引用”和 C++ 的引用 <code class="language-plaintext highlighter-rouge">&amp;</code> 不一样，它更像一个<strong>不能做指针运算的指针</strong>：可以是 <code class="language-plaintext highlighter-rouge">null</code>，可以重新指向别的对象。</p>
+
+<div class="language-java highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">Node</span> <span class="n">a</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Node</span><span class="o">(</span><span class="s">"render-01"</span><span class="o">);</span>
+<span class="nc">Node</span> <span class="n">b</span> <span class="o">=</span> <span class="n">a</span><span class="o">;</span>           <span class="c1">// b 和 a 指向同一个对象，并没有拷贝</span>
+<span class="n">b</span><span class="o">.</span><span class="na">setName</span><span class="o">(</span><span class="s">"render-02"</span><span class="o">);</span>
+<span class="nc">System</span><span class="o">.</span><span class="na">out</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">a</span><span class="o">.</span><span class="na">getName</span><span class="o">());</span>   <span class="c1">// render-02</span>
+</code></pre></div></div>
+
+<p>在 C++ 里 <code class="language-plaintext highlighter-rouge">Node b = a;</code> 会调用拷贝构造函数，得到一个新对象；在 Java 里只是多了一个指向同一对象的变量。</p>
+
+<h4 id="2-参数传递永远是传值">2. 参数传递永远是”传值”</h4>
+
+<p>既然对象都是引用，我一开始以为 Java 是”传引用”。其实不是，Java 只有传值——传的是<strong>引用的值</strong>（也就是指针的拷贝）。所以：</p>
+
+<div class="language-java highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">void</span> <span class="nf">swap</span><span class="o">(</span><span class="nc">Node</span> <span class="n">x</span><span class="o">,</span> <span class="nc">Node</span> <span class="n">y</span><span class="o">)</span> <span class="o">{</span>
+    <span class="nc">Node</span> <span class="n">tmp</span> <span class="o">=</span> <span class="n">x</span><span class="o">;</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">y</span><span class="o">;</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">tmp</span><span class="o">;</span>     <span class="c1">// 只交换了函数内部的两个局部变量</span>
+<span class="o">}</span>
+</code></pre></div></div>
+
+<p>调用完 <code class="language-plaintext highlighter-rouge">swap(a, b)</code>，外面的 <code class="language-plaintext highlighter-rouge">a</code>、<code class="language-plaintext highlighter-rouge">b</code> 完全不变。但如果在函数里调用 <code class="language-plaintext highlighter-rouge">x.setName(...)</code>，外面是能看到变化的，因为改的是同一个对象。用 C++ 的话说，相当于参数是 <code class="language-plaintext highlighter-rouge">Node*</code>，而不是 <code class="language-plaintext highlighter-rouge">Node*&amp;</code>。</p>
+
+<h4 id="3--和-equals">3. <code class="language-plaintext highlighter-rouge">==</code> 和 <code class="language-plaintext highlighter-rouge">equals()</code></h4>
+
+<p>C++ 里比较两个 <code class="language-plaintext highlighter-rouge">std::string</code> 用 <code class="language-plaintext highlighter-rouge">==</code> 就行。Java 里 <code class="language-plaintext highlighter-rouge">==</code> 比较的是<strong>两个引用是不是指向同一个对象</strong>，比较内容要用 <code class="language-plaintext highlighter-rouge">equals()</code>：</p>
+
+<div class="language-java highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">String</span> <span class="n">s1</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">String</span><span class="o">(</span><span class="s">"idle"</span><span class="o">);</span>
+<span class="nc">String</span> <span class="n">s2</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">String</span><span class="o">(</span><span class="s">"idle"</span><span class="o">);</span>
+<span class="n">s1</span> <span class="o">==</span> <span class="n">s2</span><span class="o">;</span>          <span class="c1">// false</span>
+<span class="n">s1</span><span class="o">.</span><span class="na">equals</span><span class="o">(</span><span class="n">s2</span><span class="o">);</span>     <span class="c1">// true</span>
+</code></pre></div></div>
+
+<p>更坑的是下面这个，调度程序里正好有用 <code class="language-plaintext highlighter-rouge">Integer</code> 当任务 ID 的地方：</p>
+
+<div class="language-java highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">Integer</span> <span class="n">a</span> <span class="o">=</span> <span class="mi">100</span><span class="o">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">100</span><span class="o">;</span>
+<span class="n">a</span> <span class="o">==</span> <span class="n">b</span><span class="o">;</span>            <span class="c1">// true</span>
+<span class="nc">Integer</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">1000</span><span class="o">,</span> <span class="n">d</span> <span class="o">=</span> <span class="mi">1000</span><span class="o">;</span>
+<span class="n">c</span> <span class="o">==</span> <span class="n">d</span><span class="o">;</span>            <span class="c1">// false</span>
+</code></pre></div></div>
+
+<p>因为 Java 会缓存 -128 到 127 的 <code class="language-plaintext highlighter-rouge">Integer</code> 对象，小数字恰好是同一个对象，大数字就不是了。测试时 ID 都很小一切正常，到了线上 ID 变大就出问题。<strong>比较对象一律用 <code class="language-plaintext highlighter-rouge">equals()</code></strong>。</p>
+
+<h4 id="4-没有析构函数资源要自己在-finally-里释放">4. 没有析构函数，资源要自己在 finally 里释放</h4>
+
+<p>C++ 里我们习惯用析构函数释放资源（RAII），对象离开作用域就自动关文件、释放锁。Java 有垃圾回收，内存不用管了，但<strong>垃圾回收什么时候发生是不确定的</strong>，<code class="language-plaintext highlighter-rouge">finalize()</code> 也不保证会被调用。所以文件、Socket、数据库连接这些资源，必须手动关：</p>
+
+<div class="language-java highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">FileInputStream</span> <span class="n">in</span> <span class="o">=</span> <span class="kc">null</span><span class="o">;</span>
+<span class="k">try</span> <span class="o">{</span>
+    <span class="n">in</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">FileInputStream</span><span class="o">(</span><span class="n">configPath</span><span class="o">);</span>
+    <span class="c1">// 读配置</span>
+<span class="o">}</span> <span class="k">finally</span> <span class="o">{</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">in</span> <span class="o">!=</span> <span class="kc">null</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">try</span> <span class="o">{</span>
+            <span class="n">in</span><span class="o">.</span><span class="na">close</span><span class="o">();</span>
+        <span class="o">}</span> <span class="k">catch</span> <span class="o">(</span><span class="nc">IOException</span> <span class="n">e</span><span class="o">)</span> <span class="o">{</span>
+            <span class="c1">// 记录日志</span>
+        <span class="o">}</span>
+    <span class="o">}</span>
+<span class="o">}</span>
+</code></pre></div></div>
+
+<p>写起来比 C++ 啰嗦不少，但读调度程序时发现，凡是和节点通信的 Socket 都是这么处理的，漏了就会出现连接泄漏。</p>
+
+<h4 id="5-受检异常">5. 受检异常</h4>
+
+<p>C++ 的异常可以抛也可以不管。Java 有”受检异常”（checked exception），比如 <code class="language-plaintext highlighter-rouge">IOException</code>，要么 <code class="language-plaintext highlighter-rouge">catch</code>，要么在方法签名里 <code class="language-plaintext highlighter-rouge">throws</code> 声明，否则编译不过。</p>
+
+<p>一开始觉得很烦，后来觉得也有好处：一看方法签名就知道它可能出什么错。不过也见过项目里有人图省事写成这样：</p>
+
+<div class="language-java highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">try</span> <span class="o">{</span>
+    <span class="o">...</span>
+<span class="o">}</span> <span class="k">catch</span> <span class="o">(</span><span class="nc">Exception</span> <span class="n">e</span><span class="o">)</span> <span class="o">{</span>
+<span class="o">}</span>
+</code></pre></div></div>
+
+<p>异常被悄悄吞掉，出了问题什么日志都没有。同事说这是最不应该写的代码之一，我也记住了。</p>
+
+<h4 id="6-一个文件一个公共类没有头文件">6. 一个文件一个公共类，没有头文件</h4>
+
+<p>Java 没有头文件，没有 <code class="language-plaintext highlighter-rouge">#include</code>，也就没有前向声明、头文件保护这些事。一个 <code class="language-plaintext highlighter-rouge">.java</code> 文件只能有一个 <code class="language-plaintext highlighter-rouge">public</code> 类，类名和文件名一致，包名和目录结构一致。刚从 C++ 过来，觉得清爽了很多。</p>
+
+<h4 id="小结">小结</h4>
+
+<p>用一句话概括：<strong>Java 的对象变量是”受保护的指针”，内存不用管了，但资源要自己管</strong>。把这几个弯转过来之后，再读调度程序的代码顺畅多了。下一篇记一下读调度程序时碰到的另一块：集合和多线程。</p>
+
+
+        </section>
+
+        <footer class="post-footer">
+
+            <!-- Everything inside the #author tags pulls data from the author -->
+            <!-- #author-->
+            
+
+            <!-- Add Disqus Comments -->
+            
+
+        </footer>
+
+    </article>
+
+</main>
+
+<aside class="read-next">
+
+    <!-- [[! next_post ]] -->
+    
+        <a class="read-next-story no-cover" href="/java-collections-and-threads">
+            <section class="post">
+                <h2>Java 集合与多线程：读调度程序时补的课</h2>
+                <p>调度程序要做的事情，说简单也简单：维护一个任务队列和一份节点列表，看哪个节点空闲，就把任务派过去；同时不断接收节点汇报的状态。但真读进去，发现它几乎全是**集合**和**多线程**。这两块我都只在书上见过，这几天边读边补课，整理一下。 #### 常用的几个集合 调度程序里用得最多的是这几个： | 类 | 特点 | 调度程序里的用途 | |---|---|---| | `ArrayList` |...</p>
+            </section>
+        </a>
+    
+    <!-- [[! /next_post ]] -->
+    <!-- [[! prev_post ]] -->
+    
+        <a class="read-next-story prev no-cover" href="/gwt-rpc">
+            <section class="post">
+                <h2>GWT RPC：界面上的数据是怎么来的</h2>
+                <p>上一篇说到，GWT 写的界面跑在浏览器里，不能直接调用服务器上的 Java 方法。那管理界面上显示的节点列表、节点状态、任务进度，是怎么拿到的？答案是 GWT RPC。最近在给管理界面加一个”节点详情”的展示，正好把这一套从头到尾走了一遍，记下来。 三个部分 用 GWT RPC 做一个服务，需要写三样东西。以”获取节点列表”为例： 1. 同步接口（放在 client 包里），描述服务提供什么方法：...</p>
+            </section>
+        </a>
+    
+    <!-- [[! /prev_post ]] -->
+</aside>
+
+<!-- /post -->
+
+
+        <footer class="site-footer clearfix">
+          <section class="copyright"><a href="/">与机器，人，神共舞</a> &copy; 2026</section>
+        </footer>
+    </div>
+    <!-- [[! Ghost outputs important scripts and data with this tag ]] -->
+    <script type="text/javascript" src="https://code.jquery.com/jquery-1.11.3.min.js"></script>
+    <!-- [[! The main JavaScript file for Casper ]] -->
+    <script type="text/javascript" src="/assets/js/jquery.fitvids.js"></script>
+    <script type="text/javascript" src="/assets/js/index.js"></script>
+
+    <!-- Add Google Analytics  -->
+        <!-- Google Analytics Tracking code -->
+     <script>
+	    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+	    ga('create', 'UA-78960009-1', 'auto');
+	    ga('send', 'pageview');
+
+     </script>
+   
+</body>
+</html>

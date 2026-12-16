@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!-- [[! Document Settings ]] -->
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- [[! Page Meta ]] -->
+    <title>C++ 中的 const：哪里该加，为什么要加</title>
+    <meta name="description" content="与机器，人，神共舞 - 编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="shortcut icon" href="/assets/images/favicon.ico" >
+
+    <!-- [[! Styles'n'Scripts ]] -->
+    <link rel="stylesheet" type="text/css" href="/assets/css/screen.css" />
+    <link rel="stylesheet" type="text/css"
+          href="//fonts.googleapis.com/css?family=Merriweather:300,700,700italic,300italic|Open+Sans:700,400" />
+    <link rel="stylesheet" type="text/css" href="/assets/css/syntax.css" />
+    
+    <!-- [[! Ghost outputs important style and meta data with this tag ]] -->
+        <link rel="canonical" href="/" />
+    <meta name="referrer" content="origin" />
+    <link rel="next" href="/page2/" />
+
+    <meta property="og:site_name" content="与机器，人，神共舞" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="与机器，人，神共舞" />
+    <meta property="og:description" content="编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景" />
+    <meta property="og:url" content="/" />
+    <meta property="og:image" content="/assets/images/cover1.jpg" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="与机器，人，神共舞" />
+    <meta name="twitter:description" content="编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景" />
+    <meta name="twitter:url" content="/" />
+    <meta name="twitter:image:src" content="/assets/images/cover1.jpg" />
+
+    <script type="application/ld+json">
+{
+    "@context": "http://schema.org",
+    "@type": "Website",
+    "publisher": "Tao's Page",
+    "url": "/",
+    "image": "/assets/images/cover1.jpg",
+    "description": "编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景"
+}
+    </script>
+
+    <meta name="generator" content="Jekyll 3.0.0" />
+    <link rel="alternate" type="application/rss+xml" title="与机器，人，神共舞" href="/rss.xml" />
+
+</head>
+<body class="home-template nav-closed">
+
+    <div class="nav">
+    <h3 class="nav-title">Menu</h3>
+    <a href="#" class="nav-close">
+        <span class="hidden">Close</span>
+    </a>
+    <ul>
+        <li class="nav-home " role="presentation"><a href="/">Home</a></li>
+        <li class="nav-about " role="presentation"><a href="/about.html">About</a></li>
+        <li class="nav-fables " role="presentation"><a href="/tag/machine/">Machine</a></li>
+        <li class="nav-speeches " role="presentation"><a href="/tag/human/">Human</a></li>
+        <li class="nav-fiction " role="presentation"><a href="/tag/god/">God</a></li>
+        <li class="nav-author " role="presentation"><a href="/author/hetao/">Author</a></li>
+    </ul>
+    <a class="subscribe-button icon-feed" href="/vocab.html">Apps</a>
+</div>
+<span class="nav-cover"></span>
+
+
+    <div class="site-wrapper">
+
+        <!-- [[! Everything else gets inserted here ]] -->
+        <!-- default -->
+
+<!-- The comment above "< default" means - insert everything in this file into -->
+    <!-- the [body] of the default.hbs template, which contains our header/footer. -->
+
+<!-- Everything inside the #post tags pulls data from the post -->
+<!-- #post -->
+
+<header class="main-header post-head no-cover">
+    <nav class="main-nav  clearfix">
+        
+        
+    </nav>
+</header>
+
+<main class="content" role="main">
+
+    <article class="post tag-machine">
+
+        <header class="post-header">
+            <h1 class="post-title">C++ 中的 const：哪里该加，为什么要加</h1>
+            <section class="post-meta">
+            <!-- <a href='/'>Tao He</a> -->
+
+            
+            <time class="post-date" datetime="2011-01-14">14 Jan 2011</time>
+                <!-- [[tags prefix=" on "]] -->
+                
+                on
+                
+                    
+                       <a href='/tag/machine'>Machine</a>
+                    
+                
+                
+            </section>
+        </header>
+
+        <section class="post-content">
+
+            <p>读了一阵子 Java 之后，再回头去看节点程序的 C++ 代码，第一个感觉是：<strong><code class="language-plaintext highlighter-rouge">const</code> 真多</strong>。参数里有、成员函数后面有、指针前后都有。Java 里几乎不用考虑这些（<code class="language-plaintext highlighter-rouge">final</code> 用得也不多），C++ 里却到处都是。查了些资料，把 <code class="language-plaintext highlighter-rouge">const</code> 的几种用法整理一下。</p>
+
+<h4 id="1-const-变量">1. const 变量</h4>
+
+<p>最简单的用法，代替 <code class="language-plaintext highlighter-rouge">#define</code> 定义常量：</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">const</span> <span class="kt">int</span> <span class="n">kMaxRetry</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
+<span class="k">const</span> <span class="kt">char</span><span class="o">*</span> <span class="k">const</span> <span class="n">kLogFile</span> <span class="o">=</span> <span class="s">"/var/log/render_agent.log"</span><span class="p">;</span>
+</code></pre></div></div>
+
+<p>和 <code class="language-plaintext highlighter-rouge">#define</code> 比，<code class="language-plaintext highlighter-rouge">const</code> 常量有类型、有作用域，调试时也能看到名字。</p>
+
+<h4 id="2-const-和指针从右往左读">2. const 和指针：从右往左读</h4>
+
+<p>这是最容易绕晕的地方。记住一个办法：<strong>从变量名开始，从右往左读</strong>。</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">const</span> <span class="kt">char</span><span class="o">*</span> <span class="n">p1</span><span class="p">;</span>        <span class="c1">// p1 是指针，指向 const char   -&gt; 不能通过 p1 改内容</span>
+<span class="kt">char</span> <span class="k">const</span><span class="o">*</span> <span class="n">p2</span><span class="p">;</span>        <span class="c1">// 和上面完全一样</span>
+<span class="kt">char</span><span class="o">*</span> <span class="k">const</span> <span class="n">p3</span> <span class="o">=</span> <span class="n">buf</span><span class="p">;</span>  <span class="c1">// p3 是 const 指针，指向 char  -&gt; p3 不能再指向别处</span>
+<span class="k">const</span> <span class="kt">char</span><span class="o">*</span> <span class="k">const</span> <span class="n">p4</span> <span class="o">=</span> <span class="n">buf</span><span class="p">;</span>  <span class="c1">// 两个都不能改</span>
+</code></pre></div></div>
+
+<p>简单说：<code class="language-plaintext highlighter-rouge">const</code> 在 <code class="language-plaintext highlighter-rouge">*</code> 左边，修饰的是指向的东西；在 <code class="language-plaintext highlighter-rouge">*</code> 右边，修饰的是指针本身。</p>
+
+<h4 id="3-const-引用参数">3. const 引用参数</h4>
+
+<p>节点程序里大量函数是这样声明的：</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">void</span> <span class="nf">SendStatus</span><span class="p">(</span><span class="k">const</span> <span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span> <span class="n">nodeName</span><span class="p">,</span> <span class="k">const</span> <span class="n">TaskInfo</span><span class="o">&amp;</span> <span class="n">task</span><span class="p">);</span>
+</code></pre></div></div>
+
+<p>为什么不直接传 <code class="language-plaintext highlighter-rouge">std::string</code>？因为传值会拷贝一份，<code class="language-plaintext highlighter-rouge">TaskInfo</code> 这种大对象拷贝代价不小。传引用避免拷贝，再加上 <code class="language-plaintext highlighter-rouge">const</code> 告诉调用者”我不会改你的东西”。</p>
+
+<p>规则大概是：</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">int</code>、<code class="language-plaintext highlighter-rouge">double</code>、指针这种小类型，直接传值；</li>
+  <li>类对象，只读的话传 <code class="language-plaintext highlighter-rouge">const&amp;</code>；</li>
+  <li>需要在函数里修改并带回去的，传非 const 引用或指针。</li>
+</ul>
+
+<p>另外，<code class="language-plaintext highlighter-rouge">const&amp;</code> 参数还能接收临时对象：</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">SendStatus</span><span class="p">(</span><span class="s">"render-01"</span><span class="p">,</span> <span class="n">task</span><span class="p">);</span>   <span class="c1">// "render-01" 会构造一个临时 std::string</span>
+</code></pre></div></div>
+
+<p>如果参数是 <code class="language-plaintext highlighter-rouge">std::string&amp;</code>（没有 const），这行就编译不过，因为非 const 引用不能绑定到临时对象上。</p>
+
+<h4 id="4-const-成员函数">4. const 成员函数</h4>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">TaskInfo</span> <span class="p">{</span>
+<span class="nl">public:</span>
+    <span class="kt">int</span> <span class="n">GetProgress</span><span class="p">()</span> <span class="k">const</span> <span class="p">{</span> <span class="k">return</span> <span class="n">progress_</span><span class="p">;</span> <span class="p">}</span>
+    <span class="kt">void</span> <span class="n">SetProgress</span><span class="p">(</span><span class="kt">int</span> <span class="n">p</span><span class="p">)</span> <span class="p">{</span> <span class="n">progress_</span> <span class="o">=</span> <span class="n">p</span><span class="p">;</span> <span class="p">}</span>
+<span class="nl">private:</span>
+    <span class="kt">int</span> <span class="n">progress_</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div></div>
+
+<p>函数后面的 <code class="language-plaintext highlighter-rouge">const</code> 表示”这个函数不会修改对象的成员”。它的实际作用在于：<strong>const 对象只能调用 const 成员函数</strong>。</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">void</span> <span class="nf">Report</span><span class="p">(</span><span class="k">const</span> <span class="n">TaskInfo</span><span class="o">&amp;</span> <span class="n">task</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kt">int</span> <span class="n">p</span> <span class="o">=</span> <span class="n">task</span><span class="p">.</span><span class="n">GetProgress</span><span class="p">();</span>   <span class="c1">// OK</span>
+    <span class="n">task</span><span class="p">.</span><span class="n">SetProgress</span><span class="p">(</span><span class="mi">100</span><span class="p">);</span>        <span class="c1">// 编译错误</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>我一开始写了个 getter 忘了加 <code class="language-plaintext highlighter-rouge">const</code>，结果在一个接收 <code class="language-plaintext highlighter-rouge">const TaskInfo&amp;</code> 的函数里调不了，编译器报了一大串错误，看了半天才明白。所以<strong>不修改成员的函数，一律加 <code class="language-plaintext highlighter-rouge">const</code></strong>。这叫”const 正确性”，一旦有一处不加，就会像传染一样逼得调用它的地方也没法用 const。</p>
+
+<h4 id="5-mutable">5. mutable</h4>
+
+<p>有时候一个函数逻辑上是只读的，但内部需要改一点东西，比如缓存、计数、互斥锁：</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">NodeStatus</span> <span class="p">{</span>
+<span class="nl">public:</span>
+    <span class="n">std</span><span class="o">::</span><span class="n">string</span> <span class="n">ToString</span><span class="p">()</span> <span class="k">const</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="n">cacheValid_</span><span class="p">)</span> <span class="p">{</span>
+            <span class="n">cache_</span> <span class="o">=</span> <span class="n">BuildString</span><span class="p">();</span>   <span class="c1">// 修改了成员</span>
+            <span class="n">cacheValid_</span> <span class="o">=</span> <span class="nb">true</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="n">cache_</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="nl">private:</span>
+    <span class="k">mutable</span> <span class="n">std</span><span class="o">::</span><span class="n">string</span> <span class="n">cache_</span><span class="p">;</span>
+    <span class="k">mutable</span> <span class="kt">bool</span> <span class="n">cacheValid_</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div></div>
+
+<p>被 <code class="language-plaintext highlighter-rouge">mutable</code> 修饰的成员，在 const 成员函数里也可以修改。不过要克制，只用在确实不影响对象”外在状态”的地方。</p>
+
+<h4 id="6-按-const-重载">6. 按 const 重载</h4>
+
+<p>同一个函数可以有 const 和非 const 两个版本，最常见的是 <code class="language-plaintext highlighter-rouge">operator[]</code>：</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">TaskList</span> <span class="p">{</span>
+<span class="nl">public:</span>
+    <span class="n">Task</span><span class="o">&amp;</span> <span class="k">operator</span><span class="p">[](</span><span class="kt">size_t</span> <span class="n">i</span><span class="p">)</span> <span class="p">{</span> <span class="k">return</span> <span class="n">tasks_</span><span class="p">[</span><span class="n">i</span><span class="p">];</span> <span class="p">}</span>
+    <span class="k">const</span> <span class="n">Task</span><span class="o">&amp;</span> <span class="k">operator</span><span class="p">[](</span><span class="kt">size_t</span> <span class="n">i</span><span class="p">)</span> <span class="k">const</span> <span class="p">{</span> <span class="k">return</span> <span class="n">tasks_</span><span class="p">[</span><span class="n">i</span><span class="p">];</span> <span class="p">}</span>
+<span class="nl">private:</span>
+    <span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">Task</span><span class="o">&gt;</span> <span class="n">tasks_</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div></div>
+
+<p>const 对象调用时走第二个，返回 const 引用，就不会被外面改掉。<code class="language-plaintext highlighter-rouge">std::vector</code> 自己也是这么做的。</p>
+
+<h4 id="关于-const_cast">关于 const_cast</h4>
+
+<p>C++ 提供了 <code class="language-plaintext highlighter-rouge">const_cast</code> 去掉 const，但能不用就不用。修改一个本来就定义为 const 的对象，是未定义行为。我们代码里唯一见到的用法是调用一个老的 C 接口，参数没写 const 但其实不会修改内容。类型转换准备之后单独写一篇。</p>
+
+<h4 id="小结">小结</h4>
+
+<ul>
+  <li>指针和 const：从右往左读；</li>
+  <li>只读的对象参数，用 <code class="language-plaintext highlighter-rouge">const&amp;</code>；</li>
+  <li>不修改成员的函数，加 <code class="language-plaintext highlighter-rouge">const</code>；</li>
+  <li><code class="language-plaintext highlighter-rouge">mutable</code> 和 <code class="language-plaintext highlighter-rouge">const_cast</code> 少用。</li>
+</ul>
+
+<p>Java 里没人逼你考虑这些，C++ 里 <code class="language-plaintext highlighter-rouge">const</code> 却是把”这个东西能不能改”写进类型里，让编译器帮你检查。刚开始觉得啰嗦，读多了反而觉得，看一个函数的签名就能知道很多信息。</p>
+
+
+        </section>
+
+        <footer class="post-footer">
+
+            <!-- Everything inside the #author tags pulls data from the author -->
+            <!-- #author-->
+            
+
+            <!-- Add Disqus Comments -->
+            
+
+        </footer>
+
+    </article>
+
+</main>
+
+<aside class="read-next">
+
+    <!-- [[! next_post ]] -->
+    
+        <a class="read-next-story no-cover" href="/static-in-cpp">
+            <section class="post">
+                <h2>C++ 中的 static：一个关键字，几种意思</h2>
+                <p>上一篇写了 `const`，这篇写另一个在节点程序里到处出现的关键字：`static`。Java 里的 `static` 意思比较单一，就是"属于类而不属于对象"。C++ 里的 `static` 却在不同位置有不同的意思，我一开始经常搞混。整理一下，大致有四种用法。 #### 1. 函数内的 static 局部变量：只初始化一次 ```cpp int...</p>
+            </section>
+        </a>
+    
+    <!-- [[! /next_post ]] -->
+    <!-- [[! prev_post ]] -->
+    
+        <a class="read-next-story prev no-cover" href="/java-collections-and-threads">
+            <section class="post">
+                <h2>Java 集合与多线程：读调度程序时补的课</h2>
+                <p>调度程序要做的事情，说简单也简单：维护一个任务队列和一份节点列表，看哪个节点空闲，就把任务派过去；同时不断接收节点汇报的状态。但真读进去，发现它几乎全是集合和多线程。这两块我都只在书上见过，这几天边读边补课，整理一下。 常用的几个集合 调度程序里用得最多的是这几个： 类 特点 调度程序里的用途 ArrayList 数组实现，按下标访问快 一次查询返回的节点列表 LinkedList 链表实现，头尾增删快 早期的任务队列 HashMap 按 key...</p>
+            </section>
+        </a>
+    
+    <!-- [[! /prev_post ]] -->
+</aside>
+
+<!-- /post -->
+
+
+        <footer class="site-footer clearfix">
+          <section class="copyright"><a href="/">与机器，人，神共舞</a> &copy; 2026</section>
+        </footer>
+    </div>
+    <!-- [[! Ghost outputs important scripts and data with this tag ]] -->
+    <script type="text/javascript" src="https://code.jquery.com/jquery-1.11.3.min.js"></script>
+    <!-- [[! The main JavaScript file for Casper ]] -->
+    <script type="text/javascript" src="/assets/js/jquery.fitvids.js"></script>
+    <script type="text/javascript" src="/assets/js/index.js"></script>
+
+    <!-- Add Google Analytics  -->
+        <!-- Google Analytics Tracking code -->
+     <script>
+	    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+	    ga('create', 'UA-78960009-1', 'auto');
+	    ga('send', 'pageview');
+
+     </script>
+   
+</body>
+</html>

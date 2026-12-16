@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!-- [[! Document Settings ]] -->
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- [[! Page Meta ]] -->
+    <title>在我的电脑上能跑：Qt 程序在 Windows 上的发布</title>
+    <meta name="description" content="与机器，人，神共舞 - 编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="shortcut icon" href="/assets/images/favicon.ico" >
+
+    <!-- [[! Styles'n'Scripts ]] -->
+    <link rel="stylesheet" type="text/css" href="/assets/css/screen.css" />
+    <link rel="stylesheet" type="text/css"
+          href="//fonts.googleapis.com/css?family=Merriweather:300,700,700italic,300italic|Open+Sans:700,400" />
+    <link rel="stylesheet" type="text/css" href="/assets/css/syntax.css" />
+    
+    <!-- [[! Ghost outputs important style and meta data with this tag ]] -->
+        <link rel="canonical" href="/" />
+    <meta name="referrer" content="origin" />
+    <link rel="next" href="/page2/" />
+
+    <meta property="og:site_name" content="与机器，人，神共舞" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="与机器，人，神共舞" />
+    <meta property="og:description" content="编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景" />
+    <meta property="og:url" content="/" />
+    <meta property="og:image" content="/assets/images/cover1.jpg" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="与机器，人，神共舞" />
+    <meta name="twitter:description" content="编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景" />
+    <meta name="twitter:url" content="/" />
+    <meta name="twitter:image:src" content="/assets/images/cover1.jpg" />
+
+    <script type="application/ld+json">
+{
+    "@context": "http://schema.org",
+    "@type": "Website",
+    "publisher": "Tao's Page",
+    "url": "/",
+    "image": "/assets/images/cover1.jpg",
+    "description": "编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景"
+}
+    </script>
+
+    <meta name="generator" content="Jekyll 3.0.0" />
+    <link rel="alternate" type="application/rss+xml" title="与机器，人，神共舞" href="/rss.xml" />
+
+</head>
+<body class="home-template nav-closed">
+
+    <div class="nav">
+    <h3 class="nav-title">Menu</h3>
+    <a href="#" class="nav-close">
+        <span class="hidden">Close</span>
+    </a>
+    <ul>
+        <li class="nav-home " role="presentation"><a href="/">Home</a></li>
+        <li class="nav-about " role="presentation"><a href="/about.html">About</a></li>
+        <li class="nav-fables " role="presentation"><a href="/tag/machine/">Machine</a></li>
+        <li class="nav-speeches " role="presentation"><a href="/tag/human/">Human</a></li>
+        <li class="nav-fiction " role="presentation"><a href="/tag/god/">God</a></li>
+        <li class="nav-author " role="presentation"><a href="/author/hetao/">Author</a></li>
+    </ul>
+    <a class="subscribe-button icon-feed" href="/vocab.html">Apps</a>
+</div>
+<span class="nav-cover"></span>
+
+
+    <div class="site-wrapper">
+
+        <!-- [[! Everything else gets inserted here ]] -->
+        <!-- default -->
+
+<!-- The comment above "< default" means - insert everything in this file into -->
+    <!-- the [body] of the default.hbs template, which contains our header/footer. -->
+
+<!-- Everything inside the #post tags pulls data from the post -->
+<!-- #post -->
+
+<header class="main-header post-head no-cover">
+    <nav class="main-nav  clearfix">
+        
+        
+    </nav>
+</header>
+
+<main class="content" role="main">
+
+    <article class="post tag-machine">
+
+        <header class="post-header">
+            <h1 class="post-title">在我的电脑上能跑：Qt 程序在 Windows 上的发布</h1>
+            <section class="post-meta">
+            <!-- <a href='/'>Tao He</a> -->
+
+            
+            <time class="post-date" datetime="2011-11-20">20 Nov 2011</time>
+                <!-- [[tags prefix=" on "]] -->
+                
+                on
+                
+                    
+                       <a href='/tag/machine'>Machine</a>
+                    
+                
+                
+            </section>
+        </header>
+
+        <section class="post-content">
+
+            <p>客户端要准备给第一批用户试用了。在开发机上一切正常，把编译好的 exe 拷到一台干净的测试机上，双击——直接弹框报错。接下来几天几乎都在处理”在我的电脑上能跑，在别人的电脑上不能跑”的问题。整理一下，以后打包时照着检查。</p>
+
+<h4 id="先用-dependency-walker-看缺什么">先用 Dependency Walker 看缺什么</h4>
+
+<p>第一个工具是 <strong>Dependency Walker</strong>（depends.exe）。把 exe 拖进去，它会列出程序依赖的所有 DLL，找不到的会标红。比一个个去猜要快得多。</p>
+
+<h4 id="1-qt-的-dll">1. Qt 的 DLL</h4>
+
+<p>最容易想到的一类。我们用到了 Qt 的几个模块，就要带上对应的 DLL，放在 exe 旁边：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>RenderClient.exe
+QtCore4.dll
+QtGui4.dll
+QtNetwork4.dll
+</code></pre></div></div>
+
+<p>注意要拷 <strong>Release 版</strong> 的 DLL。Debug 版的文件名后面多一个 <code class="language-plaintext highlighter-rouge">d</code>（比如 <code class="language-plaintext highlighter-rouge">QtCored4.dll</code>），我第一次就把 Release 的 exe 和 Debug 的 DLL 混在一起拷了，结果还是提示找不到 DLL。</p>
+
+<h4 id="2-qt-的插件图片显示不出来">2. Qt 的插件：图片显示不出来</h4>
+
+<p>DLL 拷齐了，程序能启动了，但任务详情里渲染结果的缩略图全是空白。开发机上明明好好的。</p>
+
+<p>原因是 Qt 对 JPG、GIF 等图片格式的支持是以<strong>插件</strong>形式提供的，不在 <code class="language-plaintext highlighter-rouge">QtGui4.dll</code> 里。PNG 是内置的，所以界面上的图标都正常；渲染结果大多是 JPG，就显示不出来了。插件需要放在 exe 旁边的特定目录里：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>RenderClient.exe
+imageformats/
+    qjpeg4.dll
+    qgif4.dll
+    qico4.dll
+</code></pre></div></div>
+
+<p>目录名必须是 <code class="language-plaintext highlighter-rouge">imageformats</code>，Qt 会在程序所在目录下按这个名字去找。如果想把插件放到别的位置，可以在 exe 旁边放一个 <code class="language-plaintext highlighter-rouge">qt.conf</code> 指定路径，或者在代码里调用 <code class="language-plaintext highlighter-rouge">QCoreApplication::addLibraryPath()</code>。</p>
+
+<p>这个问题最隐蔽：程序不报错、不崩溃，只是图片不显示，而且在装了 Qt 的开发机上永远发现不了。</p>
+
+<h4 id="3-vc-运行时应用程序配置不正确">3. VC 运行时：应用程序配置不正确</h4>
+
+<p>在一台 Windows XP 的测试机上，双击后弹出的是：</p>
+
+<blockquote>
+  <p>由于应用程序配置不正确，应用程序未能启动。重新安装应用程序可能会纠正这个问题。</p>
+</blockquote>
+
+<p>这句话几乎没有任何有用的信息。查了一圈才知道是缺 VS2008 的 C++ 运行时（<code class="language-plaintext highlighter-rouge">msvcr90.dll</code>、<code class="language-plaintext highlighter-rouge">msvcp90.dll</code>）。VS2008 的运行时用的是 Windows 的 Side-by-Side 机制，不是把 DLL 拷到 exe 旁边那么简单，要配合 manifest 文件才能被正确加载。</p>
+
+<p>解决办法有两种：</p>
+
+<ul>
+  <li>在安装程序里带上微软的 <code class="language-plaintext highlighter-rouge">vcredist_x86.exe</code>，安装时一起装上；</li>
+  <li>把 <code class="language-plaintext highlighter-rouge">Microsoft.VC90.CRT</code> 整个目录（里面有三个 DLL 和一个 manifest）拷到 exe 旁边，作为私有程序集。</li>
+</ul>
+
+<p>我们最后选了第一种，比较省心。另外还要注意：<strong>Qt 库、Boost 库和我们自己的程序，必须用同一个版本的 VS 编译</strong>，否则会出现多个版本的运行时混在一起，问题更难查。</p>
+
+<h4 id="4-boost尽量静态链接">4. Boost：尽量静态链接</h4>
+
+<p>Boost 大部分是纯头文件的，不需要带任何文件。但我们用到的 Filesystem、Thread 这几个是需要编译的库。Boost 在 VS 下会根据编译选项自动选择要链接的库，比如：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>libboost_filesystem-vc90-mt-1_46.lib
+</code></pre></div></div>
+
+<p>前缀 <code class="language-plaintext highlighter-rouge">lib</code> 表示静态库。我们选择静态链接 Boost，这样就不用再额外带 Boost 的 DLL。要注意 <code class="language-plaintext highlighter-rouge">mt</code>、<code class="language-plaintext highlighter-rouge">gd</code>（调试版）这些后缀要和工程的运行时设置一致，否则会链接到错误的版本。</p>
+
+<h4 id="5-在干净的机器上测试">5. 在干净的机器上测试</h4>
+
+<p>最后也是最重要的一条：<strong>一定要在没有装过开发环境的干净系统上测试</strong>。开发机上装了 Qt、装了 VS，环境变量 PATH 里有各种目录，缺什么都能自动找到，永远测不出问题。</p>
+
+<p>我们现在准备了两台虚拟机，一台 Windows XP、一台 Windows 7，都是刚装好系统的状态，并做了快照。每次打包后先恢复快照，再安装测试。</p>
+
+<h4 id="打包前的检查清单">打包前的检查清单</h4>
+
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />exe 是 Release 版；</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />Qt 的 DLL 是 Release 版，模块齐全；</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><code class="language-plaintext highlighter-rouge">imageformats</code> 等插件目录已带上；</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />VC 运行时已经包含在安装程序里；</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />Boost 静态链接，没有额外依赖；</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />用 Dependency Walker 检查过一遍；</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />在干净的 XP 和 Win7 虚拟机上安装并运行过。</li>
+</ul>
+
+<h4 id="小结">小结</h4>
+
+<p>写代码只是做出一个程序的一部分，能在用户的电脑上顺利装上、跑起来，又是另一件事。这次也让我对 Windows 上 DLL 的加载方式、运行时库这些平时不太关心的东西有了一些了解。第一批用户试用的版本总算发出去了，接下来就看反馈了。</p>
+
+
+        </section>
+
+        <footer class="post-footer">
+
+            <!-- Everything inside the #author tags pulls data from the author -->
+            <!-- #author-->
+            
+
+            <!-- Add Disqus Comments -->
+            
+
+        </footer>
+
+    </article>
+
+</main>
+
+<aside class="read-next">
+
+    <!-- [[! next_post ]] -->
+    
+        <a class="read-next-story no-cover" href="/similarities-and-differences-between-java-and-cpp">
+            <section class="post">
+                <h2>Similarities and Differences between Java and C++</h2>
+                <p>* Java does not support typedefs, defines, or a preprocessor. * Java does not support...</p>
+            </section>
+        </a>
+    
+    <!-- [[! /next_post ]] -->
+    <!-- [[! prev_post ]] -->
+    
+        <a class="read-next-story prev no-cover" href="/task-list-with-qt-model-view">
+            <section class="post">
+                <h2>用 Qt 的 Model/View 做任务列表</h2>
+                <p>客户端的主界面上最重要的是一张任务列表：用户提交过的每一个渲染任务占一行，显示任务名、场景文件、状态（上传中、排队中、正在渲染、渲染完成、失败）、进度和提交时间。状态和进度要随时从服务器刷新，用户还要能按状态筛选、按时间排序。 这张表我前后写了两版，第二版改用了 Qt 的 Model/View，记录一下。 第一版：QTableWidget 一开始用的是最简单的 QTableWidget，每个格子是一个 QTableWidgetItem，刷新状态时找到对应的行和列，直接改格子里的文字。 任务少的时候没什么问题。用户的任务一多，几百行，每次刷新都要遍历表格找行，界面明显变卡；而且排序、筛选之后行号就变了，”哪一行对应哪个任务”变得很难维护，代码越写越乱。 根本问题在于：数据和显示混在了一起。任务的真实数据（ID、状态、进度）存在界面控件里，每次都要从控件里读出来、再写回去。 第二版：自己写一个 Model Qt 的...</p>
+            </section>
+        </a>
+    
+    <!-- [[! /prev_post ]] -->
+</aside>
+
+<!-- /post -->
+
+
+        <footer class="site-footer clearfix">
+          <section class="copyright"><a href="/">与机器，人，神共舞</a> &copy; 2026</section>
+        </footer>
+    </div>
+    <!-- [[! Ghost outputs important scripts and data with this tag ]] -->
+    <script type="text/javascript" src="https://code.jquery.com/jquery-1.11.3.min.js"></script>
+    <!-- [[! The main JavaScript file for Casper ]] -->
+    <script type="text/javascript" src="/assets/js/jquery.fitvids.js"></script>
+    <script type="text/javascript" src="/assets/js/index.js"></script>
+
+    <!-- Add Google Analytics  -->
+        <!-- Google Analytics Tracking code -->
+     <script>
+	    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+	    ga('create', 'UA-78960009-1', 'auto');
+	    ga('send', 'pageview');
+
+     </script>
+   
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!-- [[! Document Settings ]] -->
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- [[! Page Meta ]] -->
+    <title>用 Qt 的 Model/View 做任务列表</title>
+    <meta name="description" content="与机器，人，神共舞 - 编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="shortcut icon" href="/assets/images/favicon.ico" >
+
+    <!-- [[! Styles'n'Scripts ]] -->
+    <link rel="stylesheet" type="text/css" href="/assets/css/screen.css" />
+    <link rel="stylesheet" type="text/css"
+          href="//fonts.googleapis.com/css?family=Merriweather:300,700,700italic,300italic|Open+Sans:700,400" />
+    <link rel="stylesheet" type="text/css" href="/assets/css/syntax.css" />
+    
+    <!-- [[! Ghost outputs important style and meta data with this tag ]] -->
+        <link rel="canonical" href="/" />
+    <meta name="referrer" content="origin" />
+    <link rel="next" href="/page2/" />
+
+    <meta property="og:site_name" content="与机器，人，神共舞" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="与机器，人，神共舞" />
+    <meta property="og:description" content="编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景" />
+    <meta property="og:url" content="/" />
+    <meta property="og:image" content="/assets/images/cover1.jpg" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="与机器，人，神共舞" />
+    <meta name="twitter:description" content="编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景" />
+    <meta name="twitter:url" content="/" />
+    <meta name="twitter:image:src" content="/assets/images/cover1.jpg" />
+
+    <script type="application/ld+json">
+{
+    "@context": "http://schema.org",
+    "@type": "Website",
+    "publisher": "Tao's Page",
+    "url": "/",
+    "image": "/assets/images/cover1.jpg",
+    "description": "编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景"
+}
+    </script>
+
+    <meta name="generator" content="Jekyll 3.0.0" />
+    <link rel="alternate" type="application/rss+xml" title="与机器，人，神共舞" href="/rss.xml" />
+
+</head>
+<body class="home-template nav-closed">
+
+    <div class="nav">
+    <h3 class="nav-title">Menu</h3>
+    <a href="#" class="nav-close">
+        <span class="hidden">Close</span>
+    </a>
+    <ul>
+        <li class="nav-home " role="presentation"><a href="/">Home</a></li>
+        <li class="nav-about " role="presentation"><a href="/about.html">About</a></li>
+        <li class="nav-fables " role="presentation"><a href="/tag/machine/">Machine</a></li>
+        <li class="nav-speeches " role="presentation"><a href="/tag/human/">Human</a></li>
+        <li class="nav-fiction " role="presentation"><a href="/tag/god/">God</a></li>
+        <li class="nav-author " role="presentation"><a href="/author/hetao/">Author</a></li>
+    </ul>
+    <a class="subscribe-button icon-feed" href="/vocab.html">Apps</a>
+</div>
+<span class="nav-cover"></span>
+
+
+    <div class="site-wrapper">
+
+        <!-- [[! Everything else gets inserted here ]] -->
+        <!-- default -->
+
+<!-- The comment above "< default" means - insert everything in this file into -->
+    <!-- the [body] of the default.hbs template, which contains our header/footer. -->
+
+<!-- Everything inside the #post tags pulls data from the post -->
+<!-- #post -->
+
+<header class="main-header post-head no-cover">
+    <nav class="main-nav  clearfix">
+        
+        
+    </nav>
+</header>
+
+<main class="content" role="main">
+
+    <article class="post tag-machine">
+
+        <header class="post-header">
+            <h1 class="post-title">用 Qt 的 Model/View 做任务列表</h1>
+            <section class="post-meta">
+            <!-- <a href='/'>Tao He</a> -->
+
+            
+            <time class="post-date" datetime="2011-09-25">25 Sep 2011</time>
+                <!-- [[tags prefix=" on "]] -->
+                
+                on
+                
+                    
+                       <a href='/tag/machine'>Machine</a>
+                    
+                
+                
+            </section>
+        </header>
+
+        <section class="post-content">
+
+            <p>客户端的主界面上最重要的是一张任务列表：用户提交过的每一个渲染任务占一行，显示任务名、场景文件、状态（上传中、排队中、正在渲染、渲染完成、失败）、进度和提交时间。状态和进度要随时从服务器刷新，用户还要能按状态筛选、按时间排序。</p>
+
+<p>这张表我前后写了两版，第二版改用了 Qt 的 Model/View，记录一下。</p>
+
+<h4 id="第一版qtablewidget">第一版：QTableWidget</h4>
+
+<p>一开始用的是最简单的 <code class="language-plaintext highlighter-rouge">QTableWidget</code>，每个格子是一个 <code class="language-plaintext highlighter-rouge">QTableWidgetItem</code>，刷新状态时找到对应的行和列，直接改格子里的文字。</p>
+
+<p>任务少的时候没什么问题。用户的任务一多，几百行，每次刷新都要遍历表格找行，界面明显变卡；而且排序、筛选之后行号就变了，”哪一行对应哪个任务”变得很难维护，代码越写越乱。</p>
+
+<p>根本问题在于：<strong>数据和显示混在了一起</strong>。任务的真实数据（ID、状态、进度）存在界面控件里，每次都要从控件里读出来、再写回去。</p>
+
+<h4 id="第二版自己写一个-model">第二版：自己写一个 Model</h4>
+
+<p>Qt 的 Model/View 把这两件事分开了：</p>
+
+<ul>
+  <li><strong>Model</strong>：持有数据，告诉视图”有几行几列、每个格子显示什么”；</li>
+  <li><strong>View</strong>：只负责显示，需要什么数据就问 Model 要。</li>
+</ul>
+
+<p>我们继承 <code class="language-plaintext highlighter-rouge">QAbstractTableModel</code>：</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">TaskModel</span> <span class="o">:</span> <span class="k">public</span> <span class="n">QAbstractTableModel</span> <span class="p">{</span>
+    <span class="n">Q_OBJECT</span>
+<span class="nl">public:</span>
+    <span class="k">enum</span> <span class="n">Column</span> <span class="p">{</span> <span class="n">NameCol</span><span class="p">,</span> <span class="n">SceneCol</span><span class="p">,</span> <span class="n">StatusCol</span><span class="p">,</span> <span class="n">ProgressCol</span><span class="p">,</span> <span class="n">TimeCol</span><span class="p">,</span> <span class="n">ColumnCount</span> <span class="p">};</span>
+
+    <span class="kt">int</span> <span class="n">rowCount</span><span class="p">(</span><span class="k">const</span> <span class="n">QModelIndex</span><span class="o">&amp;</span> <span class="n">parent</span> <span class="o">=</span> <span class="n">QModelIndex</span><span class="p">())</span> <span class="k">const</span> <span class="p">{</span>
+        <span class="k">return</span> <span class="n">parent</span><span class="p">.</span><span class="n">isValid</span><span class="p">()</span> <span class="o">?</span> <span class="mi">0</span> <span class="o">:</span> <span class="n">tasks_</span><span class="p">.</span><span class="n">size</span><span class="p">();</span>
+    <span class="p">}</span>
+
+    <span class="kt">int</span> <span class="n">columnCount</span><span class="p">(</span><span class="k">const</span> <span class="n">QModelIndex</span><span class="o">&amp;</span> <span class="n">parent</span> <span class="o">=</span> <span class="n">QModelIndex</span><span class="p">())</span> <span class="k">const</span> <span class="p">{</span>
+        <span class="k">return</span> <span class="n">parent</span><span class="p">.</span><span class="n">isValid</span><span class="p">()</span> <span class="o">?</span> <span class="mi">0</span> <span class="o">:</span> <span class="n">ColumnCount</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="n">QVariant</span> <span class="n">data</span><span class="p">(</span><span class="k">const</span> <span class="n">QModelIndex</span><span class="o">&amp;</span> <span class="n">index</span><span class="p">,</span> <span class="kt">int</span> <span class="n">role</span> <span class="o">=</span> <span class="n">Qt</span><span class="o">::</span><span class="n">DisplayRole</span><span class="p">)</span> <span class="k">const</span><span class="p">;</span>
+    <span class="n">QVariant</span> <span class="n">headerData</span><span class="p">(</span><span class="kt">int</span> <span class="n">section</span><span class="p">,</span> <span class="n">Qt</span><span class="o">::</span><span class="n">Orientation</span> <span class="n">orientation</span><span class="p">,</span>
+                        <span class="kt">int</span> <span class="n">role</span> <span class="o">=</span> <span class="n">Qt</span><span class="o">::</span><span class="n">DisplayRole</span><span class="p">)</span> <span class="k">const</span><span class="p">;</span>
+
+    <span class="kt">void</span> <span class="n">addTask</span><span class="p">(</span><span class="k">const</span> <span class="n">TaskInfo</span><span class="o">&amp;</span> <span class="n">task</span><span class="p">);</span>
+    <span class="kt">void</span> <span class="n">updateTask</span><span class="p">(</span><span class="k">const</span> <span class="n">QString</span><span class="o">&amp;</span> <span class="n">taskId</span><span class="p">,</span> <span class="n">TaskStatus</span> <span class="n">status</span><span class="p">,</span> <span class="kt">int</span> <span class="n">progress</span><span class="p">);</span>
+
+<span class="nl">private:</span>
+    <span class="n">QList</span><span class="o">&lt;</span><span class="n">TaskInfo</span><span class="o">&gt;</span> <span class="n">tasks_</span><span class="p">;</span>
+    <span class="n">QHash</span><span class="o">&lt;</span><span class="n">QString</span><span class="p">,</span> <span class="kt">int</span><span class="o">&gt;</span> <span class="n">rowOfTask_</span><span class="p">;</span>   <span class="c1">// 任务 ID -&gt; 行号</span>
+<span class="p">};</span>
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">data()</code> 根据行、列和 role 返回要显示的内容：</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">QVariant</span> <span class="n">TaskModel</span><span class="o">::</span><span class="n">data</span><span class="p">(</span><span class="k">const</span> <span class="n">QModelIndex</span><span class="o">&amp;</span> <span class="n">index</span><span class="p">,</span> <span class="kt">int</span> <span class="n">role</span><span class="p">)</span> <span class="k">const</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="n">index</span><span class="p">.</span><span class="n">isValid</span><span class="p">())</span> <span class="p">{</span>
+        <span class="k">return</span> <span class="n">QVariant</span><span class="p">();</span>
+    <span class="p">}</span>
+    <span class="k">const</span> <span class="n">TaskInfo</span><span class="o">&amp;</span> <span class="n">t</span> <span class="o">=</span> <span class="n">tasks_</span><span class="p">.</span><span class="n">at</span><span class="p">(</span><span class="n">index</span><span class="p">.</span><span class="n">row</span><span class="p">());</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">role</span> <span class="o">==</span> <span class="n">Qt</span><span class="o">::</span><span class="n">DisplayRole</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">switch</span> <span class="p">(</span><span class="n">index</span><span class="p">.</span><span class="n">column</span><span class="p">())</span> <span class="p">{</span>
+        <span class="k">case</span> <span class="n">NameCol</span><span class="p">:</span>     <span class="k">return</span> <span class="n">t</span><span class="p">.</span><span class="n">name</span><span class="p">;</span>
+        <span class="k">case</span> <span class="n">SceneCol</span><span class="p">:</span>    <span class="k">return</span> <span class="n">t</span><span class="p">.</span><span class="n">sceneFile</span><span class="p">;</span>
+        <span class="k">case</span> <span class="n">StatusCol</span><span class="p">:</span>   <span class="k">return</span> <span class="n">statusText</span><span class="p">(</span><span class="n">t</span><span class="p">.</span><span class="n">status</span><span class="p">);</span>
+        <span class="k">case</span> <span class="n">ProgressCol</span><span class="p">:</span> <span class="k">return</span> <span class="n">t</span><span class="p">.</span><span class="n">progress</span><span class="p">;</span>
+        <span class="k">case</span> <span class="n">TimeCol</span><span class="p">:</span>     <span class="k">return</span> <span class="n">t</span><span class="p">.</span><span class="n">submitTime</span><span class="p">.</span><span class="n">toString</span><span class="p">(</span><span class="s">"yyyy-MM-dd hh:mm"</span><span class="p">);</span>
+        <span class="p">}</span>
+    <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="p">(</span><span class="n">role</span> <span class="o">==</span> <span class="n">Qt</span><span class="o">::</span><span class="n">ForegroundRole</span> <span class="o">&amp;&amp;</span> <span class="n">index</span><span class="p">.</span><span class="n">column</span><span class="p">()</span> <span class="o">==</span> <span class="n">StatusCol</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">t</span><span class="p">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">TaskFailed</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="n">QColor</span><span class="p">(</span><span class="n">Qt</span><span class="o">::</span><span class="n">red</span><span class="p">);</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="n">QVariant</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">role</code> 是 Model/View 里一个很重要的概念：同一个格子，视图会用不同的 role 来问”显示什么文字”、”用什么颜色”、”放什么图标”、”鼠标悬停时提示什么”，Model 按需回答。</p>
+
+<h4 id="数据变了要通知视图">数据变了，要通知视图</h4>
+
+<p>Model 里的数据改了，视图是不知道的，必须由 Model 发信号通知。这里我犯过两个错：</p>
+
+<p><strong>更新时忘了发 <code class="language-plaintext highlighter-rouge">dataChanged</code>。</strong> 进度在 Model 里已经更新了，界面上却不动，要把鼠标移过去才刷新。</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">void</span> <span class="n">TaskModel</span><span class="o">::</span><span class="n">updateTask</span><span class="p">(</span><span class="k">const</span> <span class="n">QString</span><span class="o">&amp;</span> <span class="n">taskId</span><span class="p">,</span> <span class="n">TaskStatus</span> <span class="n">status</span><span class="p">,</span> <span class="kt">int</span> <span class="n">progress</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kt">int</span> <span class="n">row</span> <span class="o">=</span> <span class="n">rowOfTask_</span><span class="p">.</span><span class="n">value</span><span class="p">(</span><span class="n">taskId</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">);</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">row</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">return</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="n">tasks_</span><span class="p">[</span><span class="n">row</span><span class="p">].</span><span class="n">status</span> <span class="o">=</span> <span class="n">status</span><span class="p">;</span>
+    <span class="n">tasks_</span><span class="p">[</span><span class="n">row</span><span class="p">].</span><span class="n">progress</span> <span class="o">=</span> <span class="n">progress</span><span class="p">;</span>
+    <span class="n">Q_EMIT</span> <span class="n">dataChanged</span><span class="p">(</span><span class="n">index</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">StatusCol</span><span class="p">),</span> <span class="n">index</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">ProgressCol</span><span class="p">));</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p><strong>增加行时没有用 begin/end 包起来。</strong> 直接往 <code class="language-plaintext highlighter-rouge">tasks_</code> 里加数据，视图的行数没变，偶尔还会崩溃。增加、删除行必须这样写：</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">void</span> <span class="n">TaskModel</span><span class="o">::</span><span class="n">addTask</span><span class="p">(</span><span class="k">const</span> <span class="n">TaskInfo</span><span class="o">&amp;</span> <span class="n">task</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kt">int</span> <span class="n">row</span> <span class="o">=</span> <span class="n">tasks_</span><span class="p">.</span><span class="n">size</span><span class="p">();</span>
+    <span class="n">beginInsertRows</span><span class="p">(</span><span class="n">QModelIndex</span><span class="p">(),</span> <span class="n">row</span><span class="p">,</span> <span class="n">row</span><span class="p">);</span>
+    <span class="n">tasks_</span><span class="p">.</span><span class="n">append</span><span class="p">(</span><span class="n">task</span><span class="p">);</span>
+    <span class="n">rowOfTask_</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="n">task</span><span class="p">.</span><span class="n">id</span><span class="p">,</span> <span class="n">row</span><span class="p">);</span>
+    <span class="n">endInsertRows</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>有了 <code class="language-plaintext highlighter-rouge">rowOfTask_</code> 这个哈希表，刷新几百个任务的状态时不用再遍历，直接找到行号。</p>
+
+<h4 id="筛选和排序qsortfilterproxymodel">筛选和排序：QSortFilterProxyModel</h4>
+
+<p>按状态筛选、按时间排序，不需要改自己的 Model，在 Model 和 View 之间加一层代理就行：</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">TaskModel</span><span class="o">*</span> <span class="n">model</span> <span class="o">=</span> <span class="k">new</span> <span class="nf">TaskModel</span><span class="p">(</span><span class="k">this</span><span class="p">);</span>
+<span class="n">QSortFilterProxyModel</span><span class="o">*</span> <span class="n">proxy</span> <span class="o">=</span> <span class="k">new</span> <span class="nf">QSortFilterProxyModel</span><span class="p">(</span><span class="k">this</span><span class="p">);</span>
+<span class="n">proxy</span><span class="o">-&gt;</span><span class="n">setSourceModel</span><span class="p">(</span><span class="n">model</span><span class="p">);</span>
+<span class="n">proxy</span><span class="o">-&gt;</span><span class="n">setFilterKeyColumn</span><span class="p">(</span><span class="n">TaskModel</span><span class="o">::</span><span class="n">StatusCol</span><span class="p">);</span>
+<span class="n">proxy</span><span class="o">-&gt;</span><span class="n">setDynamicSortFilter</span><span class="p">(</span><span class="nb">true</span><span class="p">);</span>   <span class="c1">// 数据变化后自动重新排序、筛选</span>
+
+<span class="n">QTableView</span><span class="o">*</span> <span class="n">view</span> <span class="o">=</span> <span class="k">new</span> <span class="nf">QTableView</span><span class="p">(</span><span class="k">this</span><span class="p">);</span>
+<span class="n">view</span><span class="o">-&gt;</span><span class="n">setModel</span><span class="p">(</span><span class="n">proxy</span><span class="p">);</span>
+<span class="n">view</span><span class="o">-&gt;</span><span class="n">setSortingEnabled</span><span class="p">(</span><span class="nb">true</span><span class="p">);</span>
+</code></pre></div></div>
+
+<p>需要注意的是，视图上拿到的 <code class="language-plaintext highlighter-rouge">QModelIndex</code> 是<strong>代理的</strong>，不是我们 Model 的。比如双击一行打开任务详情时：</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">void</span> <span class="n">MainWindow</span><span class="o">::</span><span class="n">onTaskDoubleClicked</span><span class="p">(</span><span class="k">const</span> <span class="n">QModelIndex</span><span class="o">&amp;</span> <span class="n">proxyIndex</span><span class="p">)</span> <span class="p">{</span>
+    <span class="n">QModelIndex</span> <span class="n">source</span> <span class="o">=</span> <span class="n">proxy_</span><span class="o">-&gt;</span><span class="n">mapToSource</span><span class="p">(</span><span class="n">proxyIndex</span><span class="p">);</span>
+    <span class="k">const</span> <span class="n">TaskInfo</span><span class="o">&amp;</span> <span class="n">task</span> <span class="o">=</span> <span class="n">model_</span><span class="o">-&gt;</span><span class="n">taskAt</span><span class="p">(</span><span class="n">source</span><span class="p">.</span><span class="n">row</span><span class="p">());</span>
+    <span class="p">...</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>我第一次没有 <code class="language-plaintext highlighter-rouge">mapToSource</code>，排序之后双击打开的总是别的任务，查了好久。</p>
+
+<h4 id="进度列显示成进度条delegate">进度列显示成进度条：Delegate</h4>
+
+<p>进度列只显示一个数字不太直观，想画成进度条。Model/View 里负责”怎么画一个格子”的是 Delegate：</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">ProgressDelegate</span> <span class="o">:</span> <span class="k">public</span> <span class="n">QStyledItemDelegate</span> <span class="p">{</span>
+<span class="nl">public:</span>
+    <span class="k">explicit</span> <span class="n">ProgressDelegate</span><span class="p">(</span><span class="n">QObject</span><span class="o">*</span> <span class="n">parent</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">:</span> <span class="n">QStyledItemDelegate</span><span class="p">(</span><span class="n">parent</span><span class="p">)</span> <span class="p">{}</span>
+
+    <span class="kt">void</span> <span class="n">paint</span><span class="p">(</span><span class="n">QPainter</span><span class="o">*</span> <span class="n">painter</span><span class="p">,</span> <span class="k">const</span> <span class="n">QStyleOptionViewItem</span><span class="o">&amp;</span> <span class="n">option</span><span class="p">,</span>
+               <span class="k">const</span> <span class="n">QModelIndex</span><span class="o">&amp;</span> <span class="n">index</span><span class="p">)</span> <span class="k">const</span> <span class="p">{</span>
+        <span class="n">QStyleOptionProgressBar</span> <span class="n">bar</span><span class="p">;</span>
+        <span class="n">bar</span><span class="p">.</span><span class="n">rect</span> <span class="o">=</span> <span class="n">option</span><span class="p">.</span><span class="n">rect</span><span class="p">.</span><span class="n">adjusted</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">);</span>
+        <span class="n">bar</span><span class="p">.</span><span class="n">minimum</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+        <span class="n">bar</span><span class="p">.</span><span class="n">maximum</span> <span class="o">=</span> <span class="mi">100</span><span class="p">;</span>
+        <span class="n">bar</span><span class="p">.</span><span class="n">progress</span> <span class="o">=</span> <span class="n">index</span><span class="p">.</span><span class="n">data</span><span class="p">().</span><span class="n">toInt</span><span class="p">();</span>
+        <span class="n">bar</span><span class="p">.</span><span class="n">text</span> <span class="o">=</span> <span class="n">QString</span><span class="o">::</span><span class="n">number</span><span class="p">(</span><span class="n">bar</span><span class="p">.</span><span class="n">progress</span><span class="p">)</span> <span class="o">+</span> <span class="s">"%"</span><span class="p">;</span>
+        <span class="n">bar</span><span class="p">.</span><span class="n">textVisible</span> <span class="o">=</span> <span class="nb">true</span><span class="p">;</span>
+        <span class="n">QApplication</span><span class="o">::</span><span class="n">style</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">drawControl</span><span class="p">(</span><span class="n">QStyle</span><span class="o">::</span><span class="n">CE_ProgressBar</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">bar</span><span class="p">,</span> <span class="n">painter</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">};</span>
+
+<span class="n">view</span><span class="o">-&gt;</span><span class="n">setItemDelegateForColumn</span><span class="p">(</span><span class="n">TaskModel</span><span class="o">::</span><span class="n">ProgressCol</span><span class="p">,</span> <span class="k">new</span> <span class="nf">ProgressDelegate</span><span class="p">(</span><span class="n">view</span><span class="p">));</span>
+</code></pre></div></div>
+
+<p>这里没有真的往表格里放几百个 <code class="language-plaintext highlighter-rouge">QProgressBar</code> 控件，只是借用系统的样式把进度条”画”出来，所以再多行也不会慢。</p>
+
+<h4 id="小结">小结</h4>
+
+<ul>
+  <li>数据量一大、需要排序筛选，就别用 <code class="language-plaintext highlighter-rouge">QTableWidget</code> 了，改用 Model/View；</li>
+  <li>自己的 Model 继承 <code class="language-plaintext highlighter-rouge">QAbstractTableModel</code>，实现 <code class="language-plaintext highlighter-rouge">rowCount</code>、<code class="language-plaintext highlighter-rouge">columnCount</code>、<code class="language-plaintext highlighter-rouge">data</code>、<code class="language-plaintext highlighter-rouge">headerData</code>；</li>
+  <li>数据变了要发 <code class="language-plaintext highlighter-rouge">dataChanged</code>，增删行要用 <code class="language-plaintext highlighter-rouge">beginInsertRows</code>/<code class="language-plaintext highlighter-rouge">endInsertRows</code> 之类包起来；</li>
+  <li>筛选排序交给 <code class="language-plaintext highlighter-rouge">QSortFilterProxyModel</code>，注意 <code class="language-plaintext highlighter-rouge">mapToSource</code>；</li>
+  <li>自定义显示用 Delegate 去画，而不是往格子里塞控件。</li>
+</ul>
+
+<p>改完之后，任务列表的代码比第一版少了不少，几百个任务实时刷新也很流畅。现在回头看，第一版的问题不在 Qt，而在我没有把”数据”和”显示”分开。</p>
+
+
+        </section>
+
+        <footer class="post-footer">
+
+            <!-- Everything inside the #author tags pulls data from the author -->
+            <!-- #author-->
+            
+
+            <!-- Add Disqus Comments -->
+            
+
+        </footer>
+
+    </article>
+
+</main>
+
+<aside class="read-next">
+
+    <!-- [[! next_post ]] -->
+    
+        <a class="read-next-story no-cover" href="/deploying-a-qt-app-on-windows">
+            <section class="post">
+                <h2>在我的电脑上能跑：Qt 程序在 Windows 上的发布</h2>
+                <p>客户端要准备给第一批用户试用了。在开发机上一切正常，把编译好的 exe 拷到一台干净的测试机上，双击——直接弹框报错。接下来几天几乎都在处理"在我的电脑上能跑，在别人的电脑上不能跑"的问题。整理一下，以后打包时照着检查。 #### 先用 Dependency Walker 看缺什么 第一个工具是 **Dependency Walker**（depends.exe）。把 exe 拖进去，它会列出程序依赖的所有 DLL，找不到的会标红。比一个个去猜要快得多。 ####...</p>
+            </section>
+        </a>
+    
+    <!-- [[! /next_post ]] -->
+    <!-- [[! prev_post ]] -->
+    
+        <a class="read-next-story prev no-cover" href="/qthread-and-a-responsive-ui">
+            <section class="post">
+                <h2>上传几个 G 的场景，界面不能卡：QThread 的用法</h2>
+                <p>客户端第一个能跑的版本出来之后，测试的同事提了一个最直观的问题：点”提交”之后，整个窗口就卡住了，标题栏显示”未响应”，要等好几分钟才恢复。 原因很简单：提交任务时要扫描场景用到的文件、计算文件差分、再把文件上传上去，这些全都在界面线程里执行。界面线程忙着算和传，就没空处理窗口消息，自然就”未响应”了。解决办法当然是放到后台线程里做，但 Qt 的线程用法我一开始就理解错了，记录一下。 第一个版本：继承 QThread 网上和书上最常见的写法是继承 QThread，重写 run()： class UploadThread : public QThread {...</p>
+            </section>
+        </a>
+    
+    <!-- [[! /prev_post ]] -->
+</aside>
+
+<!-- /post -->
+
+
+        <footer class="site-footer clearfix">
+          <section class="copyright"><a href="/">与机器，人，神共舞</a> &copy; 2026</section>
+        </footer>
+    </div>
+    <!-- [[! Ghost outputs important scripts and data with this tag ]] -->
+    <script type="text/javascript" src="https://code.jquery.com/jquery-1.11.3.min.js"></script>
+    <!-- [[! The main JavaScript file for Casper ]] -->
+    <script type="text/javascript" src="/assets/js/jquery.fitvids.js"></script>
+    <script type="text/javascript" src="/assets/js/index.js"></script>
+
+    <!-- Add Google Analytics  -->
+        <!-- Google Analytics Tracking code -->
+     <script>
+	    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+	    ga('create', 'UA-78960009-1', 'auto');
+	    ga('send', 'pageview');
+
+     </script>
+   
+</body>
+</html>

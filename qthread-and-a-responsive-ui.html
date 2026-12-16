@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!-- [[! Document Settings ]] -->
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- [[! Page Meta ]] -->
+    <title>上传几个 G 的场景，界面不能卡：QThread 的用法</title>
+    <meta name="description" content="与机器，人，神共舞 - 编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="shortcut icon" href="/assets/images/favicon.ico" >
+
+    <!-- [[! Styles'n'Scripts ]] -->
+    <link rel="stylesheet" type="text/css" href="/assets/css/screen.css" />
+    <link rel="stylesheet" type="text/css"
+          href="//fonts.googleapis.com/css?family=Merriweather:300,700,700italic,300italic|Open+Sans:700,400" />
+    <link rel="stylesheet" type="text/css" href="/assets/css/syntax.css" />
+    
+    <!-- [[! Ghost outputs important style and meta data with this tag ]] -->
+        <link rel="canonical" href="/" />
+    <meta name="referrer" content="origin" />
+    <link rel="next" href="/page2/" />
+
+    <meta property="og:site_name" content="与机器，人，神共舞" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="与机器，人，神共舞" />
+    <meta property="og:description" content="编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景" />
+    <meta property="og:url" content="/" />
+    <meta property="og:image" content="/assets/images/cover1.jpg" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="与机器，人，神共舞" />
+    <meta name="twitter:description" content="编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景" />
+    <meta name="twitter:url" content="/" />
+    <meta name="twitter:image:src" content="/assets/images/cover1.jpg" />
+
+    <script type="application/ld+json">
+{
+    "@context": "http://schema.org",
+    "@type": "Website",
+    "publisher": "Tao's Page",
+    "url": "/",
+    "image": "/assets/images/cover1.jpg",
+    "description": "编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景"
+}
+    </script>
+
+    <meta name="generator" content="Jekyll 3.0.0" />
+    <link rel="alternate" type="application/rss+xml" title="与机器，人，神共舞" href="/rss.xml" />
+
+</head>
+<body class="home-template nav-closed">
+
+    <div class="nav">
+    <h3 class="nav-title">Menu</h3>
+    <a href="#" class="nav-close">
+        <span class="hidden">Close</span>
+    </a>
+    <ul>
+        <li class="nav-home " role="presentation"><a href="/">Home</a></li>
+        <li class="nav-about " role="presentation"><a href="/about.html">About</a></li>
+        <li class="nav-fables " role="presentation"><a href="/tag/machine/">Machine</a></li>
+        <li class="nav-speeches " role="presentation"><a href="/tag/human/">Human</a></li>
+        <li class="nav-fiction " role="presentation"><a href="/tag/god/">God</a></li>
+        <li class="nav-author " role="presentation"><a href="/author/hetao/">Author</a></li>
+    </ul>
+    <a class="subscribe-button icon-feed" href="/vocab.html">Apps</a>
+</div>
+<span class="nav-cover"></span>
+
+
+    <div class="site-wrapper">
+
+        <!-- [[! Everything else gets inserted here ]] -->
+        <!-- default -->
+
+<!-- The comment above "< default" means - insert everything in this file into -->
+    <!-- the [body] of the default.hbs template, which contains our header/footer. -->
+
+<!-- Everything inside the #post tags pulls data from the post -->
+<!-- #post -->
+
+<header class="main-header post-head no-cover">
+    <nav class="main-nav  clearfix">
+        
+        
+    </nav>
+</header>
+
+<main class="content" role="main">
+
+    <article class="post tag-machine">
+
+        <header class="post-header">
+            <h1 class="post-title">上传几个 G 的场景，界面不能卡：QThread 的用法</h1>
+            <section class="post-meta">
+            <!-- <a href='/'>Tao He</a> -->
+
+            
+            <time class="post-date" datetime="2011-08-21">21 Aug 2011</time>
+                <!-- [[tags prefix=" on "]] -->
+                
+                on
+                
+                    
+                       <a href='/tag/machine'>Machine</a>
+                    
+                
+                
+            </section>
+        </header>
+
+        <section class="post-content">
+
+            <p>客户端第一个能跑的版本出来之后，测试的同事提了一个最直观的问题：点”提交”之后，整个窗口就卡住了，标题栏显示”未响应”，要等好几分钟才恢复。</p>
+
+<p>原因很简单：提交任务时要扫描场景用到的文件、计算文件差分、再把文件上传上去，这些全都在界面线程里执行。界面线程忙着算和传，就没空处理窗口消息，自然就”未响应”了。解决办法当然是放到后台线程里做，但 Qt 的线程用法我一开始就理解错了，记录一下。</p>
+
+<h4 id="第一个版本继承-qthread">第一个版本：继承 QThread</h4>
+
+<p>网上和书上最常见的写法是继承 <code class="language-plaintext highlighter-rouge">QThread</code>，重写 <code class="language-plaintext highlighter-rouge">run()</code>：</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">UploadThread</span> <span class="o">:</span> <span class="k">public</span> <span class="n">QThread</span> <span class="p">{</span>
+    <span class="n">Q_OBJECT</span>
+<span class="nl">public:</span>
+    <span class="kt">void</span> <span class="n">setTask</span><span class="p">(</span><span class="k">const</span> <span class="n">QString</span><span class="o">&amp;</span> <span class="n">taskId</span><span class="p">)</span> <span class="p">{</span> <span class="n">taskId_</span> <span class="o">=</span> <span class="n">taskId</span><span class="p">;</span> <span class="p">}</span>
+<span class="nl">protected:</span>
+    <span class="kt">void</span> <span class="n">run</span><span class="p">()</span> <span class="p">{</span>
+        <span class="c1">// 扫描、差分、上传……</span>
+    <span class="p">}</span>
+<span class="nl">private:</span>
+    <span class="n">QString</span> <span class="n">taskId_</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">run()</code> 里的代码确实跑在新线程里，这一版确实不卡了。问题出在后来，我给 <code class="language-plaintext highlighter-rouge">UploadThread</code> 加了一个槽函数 <code class="language-plaintext highlighter-rouge">cancel()</code>，想在用户点”取消”的时候调用它，结果发现这个槽是在<strong>界面线程</strong>里执行的。</p>
+
+<p>这里的关键是：<strong><code class="language-plaintext highlighter-rouge">QThread</code> 对象本身并不”属于”它管理的那个新线程</strong>。它是在界面线程里创建的，所以它的槽也在界面线程里执行；只有 <code class="language-plaintext highlighter-rouge">run()</code> 里面的代码才在新线程里跑。Qt Labs 博客上有一篇文章专门讲这个，标题就叫 “You’re doing it wrong”，说的就是大家都把 <code class="language-plaintext highlighter-rouge">QThread</code> 当成了”线程本身”，而它其实只是一个”管理线程的对象”。</p>
+
+<h4 id="改进的写法worker-对象--movetothread">改进的写法：worker 对象 + moveToThread</h4>
+
+<p>推荐的做法是：把真正干活的逻辑写在一个普通的 <code class="language-plaintext highlighter-rouge">QObject</code> 子类里，再把这个对象”移动”到新线程中。</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">UploadWorker</span> <span class="o">:</span> <span class="k">public</span> <span class="n">QObject</span> <span class="p">{</span>
+    <span class="n">Q_OBJECT</span>
+<span class="k">public</span> <span class="n">Q_SLOTS</span><span class="o">:</span>
+    <span class="kt">void</span> <span class="n">upload</span><span class="p">(</span><span class="k">const</span> <span class="n">QString</span><span class="o">&amp;</span> <span class="n">taskId</span><span class="p">,</span> <span class="k">const</span> <span class="n">QStringList</span><span class="o">&amp;</span> <span class="n">files</span><span class="p">);</span>
+<span class="nl">Q_SIGNALS:</span>
+    <span class="kt">void</span> <span class="n">progress</span><span class="p">(</span><span class="k">const</span> <span class="n">QString</span><span class="o">&amp;</span> <span class="n">taskId</span><span class="p">,</span> <span class="kt">int</span> <span class="n">percent</span><span class="p">);</span>
+    <span class="kt">void</span> <span class="n">finished</span><span class="p">(</span><span class="k">const</span> <span class="n">QString</span><span class="o">&amp;</span> <span class="n">taskId</span><span class="p">,</span> <span class="kt">bool</span> <span class="n">ok</span><span class="p">);</span>
+<span class="p">};</span>
+</code></pre></div></div>
+
+<p>在主窗口里：</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">QThread</span><span class="o">*</span> <span class="kr">thread</span> <span class="o">=</span> <span class="k">new</span> <span class="nf">QThread</span><span class="p">(</span><span class="k">this</span><span class="p">);</span>
+<span class="n">UploadWorker</span><span class="o">*</span> <span class="n">worker</span> <span class="o">=</span> <span class="k">new</span> <span class="n">UploadWorker</span><span class="p">;</span>   <span class="c1">// 注意：不能有 parent</span>
+<span class="n">worker</span><span class="o">-&gt;</span><span class="n">moveToThread</span><span class="p">(</span><span class="kr">thread</span><span class="p">);</span>
+
+<span class="n">connect</span><span class="p">(</span><span class="kr">thread</span><span class="p">,</span> <span class="n">SIGNAL</span><span class="p">(</span><span class="n">finished</span><span class="p">()),</span> <span class="n">worker</span><span class="p">,</span> <span class="n">SLOT</span><span class="p">(</span><span class="n">deleteLater</span><span class="p">()));</span>
+<span class="n">connect</span><span class="p">(</span><span class="k">this</span><span class="p">,</span> <span class="n">SIGNAL</span><span class="p">(</span><span class="n">startUpload</span><span class="p">(</span><span class="n">QString</span><span class="p">,</span> <span class="n">QStringList</span><span class="p">)),</span>
+        <span class="n">worker</span><span class="p">,</span> <span class="n">SLOT</span><span class="p">(</span><span class="n">upload</span><span class="p">(</span><span class="n">QString</span><span class="p">,</span> <span class="n">QStringList</span><span class="p">)));</span>
+<span class="n">connect</span><span class="p">(</span><span class="n">worker</span><span class="p">,</span> <span class="n">SIGNAL</span><span class="p">(</span><span class="n">progress</span><span class="p">(</span><span class="n">QString</span><span class="p">,</span> <span class="kt">int</span><span class="p">)),</span>
+        <span class="k">this</span><span class="p">,</span> <span class="n">SLOT</span><span class="p">(</span><span class="n">onUploadProgress</span><span class="p">(</span><span class="n">QString</span><span class="p">,</span> <span class="kt">int</span><span class="p">)));</span>
+<span class="n">connect</span><span class="p">(</span><span class="n">worker</span><span class="p">,</span> <span class="n">SIGNAL</span><span class="p">(</span><span class="n">finished</span><span class="p">(</span><span class="n">QString</span><span class="p">,</span> <span class="kt">bool</span><span class="p">)),</span>
+        <span class="k">this</span><span class="p">,</span> <span class="n">SLOT</span><span class="p">(</span><span class="n">onUploadFinished</span><span class="p">(</span><span class="n">QString</span><span class="p">,</span> <span class="kt">bool</span><span class="p">)));</span>
+
+<span class="kr">thread</span><span class="o">-&gt;</span><span class="n">start</span><span class="p">();</span>
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">moveToThread</code> 之后，<code class="language-plaintext highlighter-rouge">worker</code> 的槽函数都会在新线程里执行。主窗口发出 <code class="language-plaintext highlighter-rouge">startUpload</code> 信号，因为发送方和接收方在不同线程，Qt 会自动使用<strong>队列连接</strong>（queued connection）：把这次调用打包成一个事件，放进新线程的事件循环里去执行。反过来，<code class="language-plaintext highlighter-rouge">worker</code> 发出的 <code class="language-plaintext highlighter-rouge">progress</code> 信号也会排队回到界面线程处理，所以在 <code class="language-plaintext highlighter-rouge">onUploadProgress</code> 里更新进度条是安全的。</p>
+
+<p>这样写有几个好处：</p>
+
+<ul>
+  <li>线程之间只通过信号槽通信，不用自己加锁；</li>
+  <li><code class="language-plaintext highlighter-rouge">worker</code> 就是一个普通对象，可以单独测试；</li>
+  <li>一个线程可以放多个 worker，也可以随时换。</li>
+</ul>
+
+<h4 id="几个要注意的地方">几个要注意的地方</h4>
+
+<p><strong>1. 不要在工作线程里操作界面控件。</strong></p>
+
+<p>Qt 的界面控件只能在界面线程里使用。我曾经图省事，在 <code class="language-plaintext highlighter-rouge">worker</code> 里直接调用了一个 <code class="language-plaintext highlighter-rouge">QLabel</code> 的 <code class="language-plaintext highlighter-rouge">setText()</code>，偶尔能用，偶尔直接崩溃。正确的做法是发信号，让界面线程自己去改。</p>
+
+<p><strong>2. 跨线程传递自定义类型，要先注册。</strong></p>
+
+<p>队列连接需要把参数复制一份放进事件里，Qt 必须知道这个类型怎么复制。传 <code class="language-plaintext highlighter-rouge">QString</code>、<code class="language-plaintext highlighter-rouge">int</code> 没问题，但要传我们自己的 <code class="language-plaintext highlighter-rouge">TaskInfo</code>，就得先注册：</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">Q_DECLARE_METATYPE</span><span class="p">(</span><span class="n">TaskInfo</span><span class="p">)</span>   <span class="c1">// 头文件里</span>
+<span class="n">qRegisterMetaType</span><span class="o">&lt;</span><span class="n">TaskInfo</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"TaskInfo"</span><span class="p">);</span>   <span class="c1">// 程序启动时</span>
+</code></pre></div></div>
+
+<p>不注册的话，运行时控制台会输出 <code class="language-plaintext highlighter-rouge">QObject::connect: Cannot queue arguments of type 'TaskInfo'</code>，然后信号就悄悄地不起作用了。</p>
+
+<p><strong>3. 进度信号别发得太频繁。</strong></p>
+
+<p>上传时我一开始每发送一个数据块就发一次 <code class="language-plaintext highlighter-rouge">progress</code> 信号，一秒钟几百次，界面线程光处理这些事件就忙不过来，反而又卡了。改成百分比变化时才发，就好了。</p>
+
+<p><strong>4. 取消要用标志位，不能靠槽函数。</strong></p>
+
+<p><code class="language-plaintext highlighter-rouge">upload()</code> 执行期间，这个线程一直在循环里干活，事件循环转不起来，所以发给 <code class="language-plaintext highlighter-rouge">worker</code> 的 <code class="language-plaintext highlighter-rouge">cancel()</code> 槽要等上传完了才会执行，等于没用。我们的做法是用一个原子变量做标志位，由界面线程直接设置，<code class="language-plaintext highlighter-rouge">worker</code> 在循环里定期检查：</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">UploadWorker</span> <span class="o">:</span> <span class="k">public</span> <span class="n">QObject</span> <span class="p">{</span>
+    <span class="p">...</span>
+<span class="nl">public:</span>
+    <span class="kt">void</span> <span class="n">requestCancel</span><span class="p">()</span> <span class="p">{</span> <span class="n">cancelled_</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="p">}</span>   <span class="c1">// 界面线程直接调用</span>
+<span class="nl">private:</span>
+    <span class="n">QAtomicInt</span> <span class="n">cancelled_</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="c1">// upload() 的循环里</span>
+<span class="k">while</span> <span class="p">(</span><span class="n">hasMoreChunks</span><span class="p">())</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">cancelled_</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">break</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="n">sendNextChunk</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p><strong>5. 退出程序时要等线程结束。</strong></p>
+
+<p>关闭窗口时，先通知 worker 停止，然后：</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kr">thread</span><span class="o">-&gt;</span><span class="n">quit</span><span class="p">();</span>
+<span class="kr">thread</span><span class="o">-&gt;</span><span class="n">wait</span><span class="p">();</span>
+</code></pre></div></div>
+
+<p>否则线程还在跑、对象却已经析构了，程序退出时会崩溃。</p>
+
+<h4 id="小结">小结</h4>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">QThread</code> 是管理线程的对象，不是线程本身，它自己的槽在创建它的线程里执行；</li>
+  <li>推荐用 worker 对象 + <code class="language-plaintext highlighter-rouge">moveToThread</code>，线程之间用信号槽通信；</li>
+  <li>界面控件只在界面线程里操作；</li>
+  <li>自定义类型跨线程要注册；</li>
+  <li>取消用原子标志位，退出时 <code class="language-plaintext highlighter-rouge">quit()</code> + <code class="language-plaintext highlighter-rouge">wait()</code>。</li>
+</ul>
+
+<p>改完之后，提交任务时界面可以照常操作，进度条也能实时走起来了。测试的同事说，这才像个正常的程序。</p>
+
+
+        </section>
+
+        <footer class="post-footer">
+
+            <!-- Everything inside the #author tags pulls data from the author -->
+            <!-- #author-->
+            
+
+            <!-- Add Disqus Comments -->
+            
+
+        </footer>
+
+    </article>
+
+</main>
+
+<aside class="read-next">
+
+    <!-- [[! next_post ]] -->
+    
+        <a class="read-next-story no-cover" href="/task-list-with-qt-model-view">
+            <section class="post">
+                <h2>用 Qt 的 Model/View 做任务列表</h2>
+                <p>客户端的主界面上最重要的是一张任务列表：用户提交过的每一个渲染任务占一行，显示任务名、场景文件、状态（上传中、排队中、正在渲染、渲染完成、失败）、进度和提交时间。状态和进度要随时从服务器刷新，用户还要能按状态筛选、按时间排序。 这张表我前后写了两版，第二版改用了 Qt 的 Model/View，记录一下。 #### 第一版：QTableWidget 一开始用的是最简单的 `QTableWidget`，每个格子是一个 `QTableWidgetItem`，刷新状态时找到对应的行和列，直接改格子里的文字。 任务少的时候没什么问题。用户的任务一多，几百行，每次刷新都要遍历表格找行，界面明显变卡；而且排序、筛选之后行号就变了，"哪一行对应哪个任务"变得很难维护，代码越写越乱。 根本问题在于：**数据和显示混在了一起**。任务的真实数据（ID、状态、进度）存在界面控件里，每次都要从控件里读出来、再写回去。 #### 第二版：自己写一个 Model...</p>
+            </section>
+        </a>
+    
+    <!-- [[! /next_post ]] -->
+    <!-- [[! prev_post ]] -->
+    
+        <a class="read-next-story prev no-cover" href="/normal-write-paragraph">
+            <section class="post">
+                <h2>无题</h2>
+                <p>不受现实价值体系的摆布，不囿于世俗传统，读自己的书，做自己认为该做的事，走一条不被设计的人生轨迹，守望，感受，捍卫其独有的美，人生若如此，夫复何求？
+
+</p>
+            </section>
+        </a>
+    
+    <!-- [[! /prev_post ]] -->
+</aside>
+
+<!-- /post -->
+
+
+        <footer class="site-footer clearfix">
+          <section class="copyright"><a href="/">与机器，人，神共舞</a> &copy; 2026</section>
+        </footer>
+    </div>
+    <!-- [[! Ghost outputs important scripts and data with this tag ]] -->
+    <script type="text/javascript" src="https://code.jquery.com/jquery-1.11.3.min.js"></script>
+    <!-- [[! The main JavaScript file for Casper ]] -->
+    <script type="text/javascript" src="/assets/js/jquery.fitvids.js"></script>
+    <script type="text/javascript" src="/assets/js/index.js"></script>
+
+    <!-- Add Google Analytics  -->
+        <!-- Google Analytics Tracking code -->
+     <script>
+	    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+	    ga('create', 'UA-78960009-1', 'auto');
+	    ga('send', 'pageview');
+
+     </script>
+   
+</body>
+</html>

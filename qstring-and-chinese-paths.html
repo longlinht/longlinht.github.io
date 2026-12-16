@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!-- [[! Document Settings ]] -->
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- [[! Page Meta ]] -->
+    <title>QString 与中文路径：在 Qt、Boost 和 Windows API 之间传字符串</title>
+    <meta name="description" content="与机器，人，神共舞 - 编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="shortcut icon" href="/assets/images/favicon.ico" >
+
+    <!-- [[! Styles'n'Scripts ]] -->
+    <link rel="stylesheet" type="text/css" href="/assets/css/screen.css" />
+    <link rel="stylesheet" type="text/css"
+          href="//fonts.googleapis.com/css?family=Merriweather:300,700,700italic,300italic|Open+Sans:700,400" />
+    <link rel="stylesheet" type="text/css" href="/assets/css/syntax.css" />
+    
+    <!-- [[! Ghost outputs important style and meta data with this tag ]] -->
+        <link rel="canonical" href="/" />
+    <meta name="referrer" content="origin" />
+    <link rel="next" href="/page2/" />
+
+    <meta property="og:site_name" content="与机器，人，神共舞" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="与机器，人，神共舞" />
+    <meta property="og:description" content="编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景" />
+    <meta property="og:url" content="/" />
+    <meta property="og:image" content="/assets/images/cover1.jpg" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="与机器，人，神共舞" />
+    <meta name="twitter:description" content="编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景" />
+    <meta name="twitter:url" content="/" />
+    <meta name="twitter:image:src" content="/assets/images/cover1.jpg" />
+
+    <script type="application/ld+json">
+{
+    "@context": "http://schema.org",
+    "@type": "Website",
+    "publisher": "Tao's Page",
+    "url": "/",
+    "image": "/assets/images/cover1.jpg",
+    "description": "编程，读书，思考，旅行，与机器对话，与人交谈，对神发问，探索，体验人生美丽的风景"
+}
+    </script>
+
+    <meta name="generator" content="Jekyll 3.0.0" />
+    <link rel="alternate" type="application/rss+xml" title="与机器，人，神共舞" href="/rss.xml" />
+
+</head>
+<body class="home-template nav-closed">
+
+    <div class="nav">
+    <h3 class="nav-title">Menu</h3>
+    <a href="#" class="nav-close">
+        <span class="hidden">Close</span>
+    </a>
+    <ul>
+        <li class="nav-home " role="presentation"><a href="/">Home</a></li>
+        <li class="nav-about " role="presentation"><a href="/about.html">About</a></li>
+        <li class="nav-fables " role="presentation"><a href="/tag/machine/">Machine</a></li>
+        <li class="nav-speeches " role="presentation"><a href="/tag/human/">Human</a></li>
+        <li class="nav-fiction " role="presentation"><a href="/tag/god/">God</a></li>
+        <li class="nav-author " role="presentation"><a href="/author/hetao/">Author</a></li>
+    </ul>
+    <a class="subscribe-button icon-feed" href="/vocab.html">Apps</a>
+</div>
+<span class="nav-cover"></span>
+
+
+    <div class="site-wrapper">
+
+        <!-- [[! Everything else gets inserted here ]] -->
+        <!-- default -->
+
+<!-- The comment above "< default" means - insert everything in this file into -->
+    <!-- the [body] of the default.hbs template, which contains our header/footer. -->
+
+<!-- Everything inside the #post tags pulls data from the post -->
+<!-- #post -->
+
+<header class="main-header post-head no-cover">
+    <nav class="main-nav  clearfix">
+        
+        
+    </nav>
+</header>
+
+<main class="content" role="main">
+
+    <article class="post tag-machine">
+
+        <header class="post-header">
+            <h1 class="post-title">QString 与中文路径：在 Qt、Boost 和 Windows API 之间传字符串</h1>
+            <section class="post-meta">
+            <!-- <a href='/'>Tao He</a> -->
+
+            
+            <time class="post-date" datetime="2011-07-10">10 Jul 2011</time>
+                <!-- [[tags prefix=" on "]] -->
+                
+                on
+                
+                    
+                       <a href='/tag/machine'>Machine</a>
+                    
+                
+                
+            </section>
+        </header>
+
+        <section class="post-content">
+
+            <p>客户端要处理的是用户电脑上的场景文件，而国内用户的路径里有中文实在太常见了：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>D:\项目\某小区样板间\客厅_最终版.max
+</code></pre></div></div>
+
+<p>上一篇说过，我们的客户端界面用 Qt，核心层用标准 C++ 和 Boost，有些地方还要直接调 Windows API。一个文件路径要在这几者之间传来传去，只要有一个环节转换错了，中文就变成问号或者乱码，文件自然也就打不开了。这几个星期在这上面花了不少时间，总结一下。</p>
+
+<h4 id="先搞清楚各自用的是什么编码">先搞清楚各自用的是什么编码</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>谁</th>
+      <th>字符串类型</th>
+      <th>编码</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Qt</td>
+      <td><code class="language-plaintext highlighter-rouge">QString</code></td>
+      <td>UTF-16</td>
+    </tr>
+    <tr>
+      <td>Windows 宽字符 API（<code class="language-plaintext highlighter-rouge">CreateFileW</code> 等）</td>
+      <td><code class="language-plaintext highlighter-rouge">wchar_t*</code></td>
+      <td>UTF-16</td>
+    </tr>
+    <tr>
+      <td>Windows 窄字符 API（<code class="language-plaintext highlighter-rouge">CreateFileA</code> 等）</td>
+      <td><code class="language-plaintext highlighter-rouge">char*</code></td>
+      <td>系统当前代码页，简体中文系统上是 GBK</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">std::string</code></td>
+      <td><code class="language-plaintext highlighter-rouge">char</code></td>
+      <td>它本身不管编码，看你往里放的是什么</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">std::wstring</code></td>
+      <td><code class="language-plaintext highlighter-rouge">wchar_t</code></td>
+      <td>Windows 上是 UTF-16</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>结论很明显：<strong>在 Windows 上，路径一律用宽字符（UTF-16）传递</strong>，<code class="language-plaintext highlighter-rouge">QString</code> 和 <code class="language-plaintext highlighter-rouge">std::wstring</code> 之间是同一种编码，转换不会丢东西。</p>
+
+<h4 id="第一个错误tostdstring">第一个错误：toStdString()</h4>
+
+<p>我最开始是这么把路径交给核心层的：</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">std</span><span class="o">::</span><span class="n">string</span> <span class="n">path</span> <span class="o">=</span> <span class="n">fileName</span><span class="p">.</span><span class="n">toStdString</span><span class="p">();</span>   <span class="c1">// 中文变成了 ???</span>
+</code></pre></div></div>
+
+<p>Qt 4 的 <code class="language-plaintext highlighter-rouge">toStdString()</code> 内部用的是 <code class="language-plaintext highlighter-rouge">toAscii()</code>，默认按 Latin-1 转换，中文字符根本表示不了，直接变成问号。</p>
+
+<p>正确的做法是转成宽字符串：</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">std</span><span class="o">::</span><span class="n">wstring</span> <span class="n">path</span> <span class="o">=</span> <span class="n">fileName</span><span class="p">.</span><span class="n">toStdWString</span><span class="p">();</span>
+</code></pre></div></div>
+
+<p>或者直接拿到 UTF-16 的指针，交给 Windows 宽字符 API：</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">HANDLE</span> <span class="n">h</span> <span class="o">=</span> <span class="n">CreateFileW</span><span class="p">(</span><span class="k">reinterpret_cast</span><span class="o">&lt;</span><span class="k">const</span> <span class="kt">wchar_t</span><span class="o">*&gt;</span><span class="p">(</span><span class="n">fileName</span><span class="p">.</span><span class="n">utf16</span><span class="p">()),</span> <span class="p">...);</span>
+</code></pre></div></div>
+
+<h4 id="和-boostfilesystem-打交道">和 Boost.Filesystem 打交道</h4>
+
+<p>核心层里文件操作用的是 Boost.Filesystem。Boost 1.46 开始默认使用 v3 版本，它的 <code class="language-plaintext highlighter-rouge">path</code> 在 Windows 上内部就是用 <code class="language-plaintext highlighter-rouge">wchar_t</code> 存储的，所以只要用 <code class="language-plaintext highlighter-rouge">std::wstring</code> 构造，中文路径完全没问题：</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">boost</span><span class="o">::</span><span class="n">filesystem</span><span class="o">::</span><span class="n">path</span> <span class="nf">scene</span><span class="p">(</span><span class="n">fileName</span><span class="p">.</span><span class="n">toStdWString</span><span class="p">());</span>
+<span class="k">if</span> <span class="p">(</span><span class="n">boost</span><span class="o">::</span><span class="n">filesystem</span><span class="o">::</span><span class="n">exists</span><span class="p">(</span><span class="n">scene</span><span class="p">))</span> <span class="p">{</span>
+    <span class="n">boost</span><span class="o">::</span><span class="kt">uintmax_t</span> <span class="n">size</span> <span class="o">=</span> <span class="n">boost</span><span class="o">::</span><span class="n">filesystem</span><span class="o">::</span><span class="n">file_size</span><span class="p">(</span><span class="n">scene</span><span class="p">);</span>
+    <span class="p">...</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>反过来，把 Boost 的路径交回给界面显示：</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">QString</span> <span class="n">display</span> <span class="o">=</span> <span class="n">QString</span><span class="o">::</span><span class="n">fromStdWString</span><span class="p">(</span><span class="n">scene</span><span class="p">.</span><span class="n">wstring</span><span class="p">());</span>
+</code></pre></div></div>
+
+<p><strong>要避免的是 <code class="language-plaintext highlighter-rouge">scene.string()</code></strong>：它会把路径转成系统代码页的窄字符串，在中文系统上恰好能用，换到一台英文系统的机器上就出问题。</p>
+
+<h4 id="一个链接错误wchar_t-的设置">一个链接错误：wchar_t 的设置</h4>
+
+<p>第一次用 <code class="language-plaintext highlighter-rouge">toStdWString()</code> 时，链接报了找不到这个函数的错误。原因是 VS 工程里有一个选项”将 wchar_t 视为内置类型”（<code class="language-plaintext highlighter-rouge">/Zc:wchar_t</code>），Qt 库编译时的设置和我们工程的设置不一致，导致函数签名对不上。把两边改成一致就好了。如果碰到 <code class="language-plaintext highlighter-rouge">toStdWString</code>、<code class="language-plaintext highlighter-rouge">fromStdWString</code> 链接失败，先查这个。</p>
+
+<h4 id="只能用窄字符的地方tolocal8bit">只能用窄字符的地方：toLocal8Bit()</h4>
+
+<p>有些第三方库只提供 <code class="language-plaintext highlighter-rouge">char*</code> 的接口，内部调用的是 Windows 的 A 版 API。这种情况只能转成系统代码页：</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">QByteArray</span> <span class="n">local</span> <span class="o">=</span> <span class="n">fileName</span><span class="p">.</span><span class="n">toLocal8Bit</span><span class="p">();</span>
+<span class="n">someLibOpen</span><span class="p">(</span><span class="n">local</span><span class="p">.</span><span class="n">constData</span><span class="p">());</span>
+</code></pre></div></div>
+
+<p>在简体中文系统上会转成 GBK，常用中文没问题。但如果路径里有当前代码页表示不了的字符（比如日文、繁体里的个别字），一样会出错。所以我们的原则是：<strong>能用宽字符接口的，绝不用窄字符接口</strong>，实在没办法的第三方库，就在文档里注明这个限制。</p>
+
+<h4 id="另一个坑源代码里的中文">另一个坑：源代码里的中文</h4>
+
+<p>除了用户的路径，界面上我们自己写的中文提示也出过乱码：</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">label</span><span class="o">-&gt;</span><span class="n">setText</span><span class="p">(</span><span class="s">"正在上传"</span><span class="p">);</span>   <span class="c1">// 显示乱码</span>
+</code></pre></div></div>
+
+<p>VS 保存源文件默认用的是 GBK，而 Qt 4 把 <code class="language-plaintext highlighter-rouge">const char*</code> 转成 <code class="language-plaintext highlighter-rouge">QString</code> 时默认按 Latin-1 解读，于是就乱了。几种解决办法：</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// 1. 明确告诉 Qt 这是本地编码</span>
+<span class="n">label</span><span class="o">-&gt;</span><span class="n">setText</span><span class="p">(</span><span class="n">QString</span><span class="o">::</span><span class="n">fromLocal8Bit</span><span class="p">(</span><span class="s">"正在上传"</span><span class="p">));</span>
+
+<span class="c1">// 2. 在 main 里设置一次，之后 tr() 都按 GBK 解读</span>
+<span class="n">QTextCodec</span><span class="o">::</span><span class="n">setCodecForTr</span><span class="p">(</span><span class="n">QTextCodec</span><span class="o">::</span><span class="n">codecForName</span><span class="p">(</span><span class="s">"GBK"</span><span class="p">));</span>
+<span class="n">label</span><span class="o">-&gt;</span><span class="n">setText</span><span class="p">(</span><span class="n">tr</span><span class="p">(</span><span class="s">"正在上传"</span><span class="p">));</span>
+</code></pre></div></div>
+
+<p>我们最后选的做法是：<strong>源代码里只写英文，所有界面文字都包在 <code class="language-plaintext highlighter-rouge">tr()</code> 里，中文放到 Qt Linguist 的翻译文件中</strong>。一开始觉得麻烦，但源代码里不再有中文，也就不用再关心源文件的编码，以后要出英文版也只是多一个翻译文件的事。</p>
+
+<h4 id="小结">小结</h4>
+
+<ul>
+  <li>在 Windows 上，路径全程用 UTF-16：<code class="language-plaintext highlighter-rouge">QString</code> ↔ <code class="language-plaintext highlighter-rouge">std::wstring</code> ↔ Windows 宽字符 API ↔ Boost.Filesystem v3；</li>
+  <li>不要用 <code class="language-plaintext highlighter-rouge">toStdString()</code> 和 <code class="language-plaintext highlighter-rouge">path::string()</code> 处理路径；</li>
+  <li>只能用窄字符的接口，用 <code class="language-plaintext highlighter-rouge">toLocal8Bit()</code>，并清楚它的局限；</li>
+  <li>界面文字用 <code class="language-plaintext highlighter-rouge">tr()</code> 加翻译文件，源代码里不写中文。</li>
+</ul>
+
+<p>现在测试时我都会专门建一个带中文、带空格、路径很深的目录来放场景文件，很多问题一下子就暴露出来了。</p>
+
+
+        </section>
+
+        <footer class="post-footer">
+
+            <!-- Everything inside the #author tags pulls data from the author -->
+            <!-- #author-->
+            
+
+            <!-- Add Disqus Comments -->
+            
+
+        </footer>
+
+    </article>
+
+</main>
+
+<aside class="read-next">
+
+    <!-- [[! next_post ]] -->
+    
+        <a class="read-next-story no-cover" href="/normal-write-paragraph">
+            <section class="post">
+                <h2>无题</h2>
+                <p>不受现实价值体系的摆布，不囿于世俗传统，读自己的书，做自己认为该做的事，走一条不被设计的人生轨迹，守望，感受，捍卫其独有的美，人生若如此，夫复何求？
+
+
+</p>
+            </section>
+        </a>
+    
+    <!-- [[! /next_post ]] -->
+    <!-- [[! prev_post ]] -->
+    
+        <a class="read-next-story prev no-cover" href="/a-qt-desktop-client-that-is-not-pure-qt">
+            <section class="post">
+                <h2>开始做云渲染客户端：一个"不纯"的 Qt 程序</h2>
+                <p>好久没更新博客了。上半年一直在补 C++ 和 Qt 的基础，最近终于有了一个可以真正用上的项目：公司开始做云渲染客户端。 为什么要做一个客户端 这一年公司在考虑把渲染从自建的渲染农场搬到云上。渲染农场是在机房里摆一排机器，用户的任务交过来，我们的集群管理软件负责调度；搬到云上之后，用户不需要关心任务在哪台机器上跑，只需要把任务交上来、等着拿结果。 这样就需要在用户的电脑上有一个程序，帮用户把”一个 3ds Max 或 Maya 的场景”变成”一个可以在云端渲染的任务”。这就是我们要做的客户端，它主要跑在 Windows 桌面上，要做的事情大致有：...</p>
+            </section>
+        </a>
+    
+    <!-- [[! /prev_post ]] -->
+</aside>
+
+<!-- /post -->
+
+
+        <footer class="site-footer clearfix">
+          <section class="copyright"><a href="/">与机器，人，神共舞</a> &copy; 2026</section>
+        </footer>
+    </div>
+    <!-- [[! Ghost outputs important scripts and data with this tag ]] -->
+    <script type="text/javascript" src="https://code.jquery.com/jquery-1.11.3.min.js"></script>
+    <!-- [[! The main JavaScript file for Casper ]] -->
+    <script type="text/javascript" src="/assets/js/jquery.fitvids.js"></script>
+    <script type="text/javascript" src="/assets/js/index.js"></script>
+
+    <!-- Add Google Analytics  -->
+        <!-- Google Analytics Tracking code -->
+     <script>
+	    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+	    ga('create', 'UA-78960009-1', 'auto');
+	    ga('send', 'pageview');
+
+     </script>
+   
+</body>
+</html>

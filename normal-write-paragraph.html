@@ -141,20 +141,20 @@
 
     <!-- [[! next_post ]] -->
     
-        <a class="read-next-story no-cover" href="/similarities-and-differences-between-java-and-cpp">
+        <a class="read-next-story no-cover" href="/qthread-and-a-responsive-ui">
             <section class="post">
-                <h2>Similarities and Differences between Java and C++</h2>
-                <p>* Java does not support typedefs, defines, or a preprocessor. * Java does not support...</p>
+                <h2>上传几个 G 的场景，界面不能卡：QThread 的用法</h2>
+                <p>客户端第一个能跑的版本出来之后，测试的同事提了一个最直观的问题：点"提交"之后，整个窗口就卡住了，标题栏显示"未响应"，要等好几分钟才恢复。 原因很简单：提交任务时要扫描场景用到的文件、计算文件差分、再把文件上传上去，这些全都在界面线程里执行。界面线程忙着算和传，就没空处理窗口消息，自然就"未响应"了。解决办法当然是放到后台线程里做，但 Qt 的线程用法我一开始就理解错了，记录一下。 #### 第一个版本：继承 QThread 网上和书上最常见的写法是继承 `QThread`，重写 `run()`： ```cpp class UploadThread : public...</p>
             </section>
         </a>
     
     <!-- [[! /next_post ]] -->
     <!-- [[! prev_post ]] -->
     
-        <a class="read-next-story prev no-cover" href="/memory-management-in-qt">
+        <a class="read-next-story prev no-cover" href="/qstring-and-chinese-paths">
             <section class="post">
-                <h2>Memory management in Qt</h2>
-                <p>In Qt, the management of object hierarchies and memory is streamlined through the use of...</p>
+                <h2>QString 与中文路径：在 Qt、Boost 和 Windows API 之间传字符串</h2>
+                <p>客户端要处理的是用户电脑上的场景文件，而国内用户的路径里有中文实在太常见了： D:\项目\某小区样板间\客厅_最终版.max 上一篇说过，我们的客户端界面用 Qt，核心层用标准 C++ 和 Boost，有些地方还要直接调 Windows API。一个文件路径要在这几者之间传来传去，只要有一个环节转换错了，中文就变成问号或者乱码，文件自然也就打不开了。这几个星期在这上面花了不少时间，总结一下。 先搞清楚各自用的是什么编码 谁 字符串类型 编码 Qt QString...</p>
             </section>
         </a>
     

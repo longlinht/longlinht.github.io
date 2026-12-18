@@ -5,6 +5,7 @@
     </a>
     <ul>
         <li class="nav-home {% if page.current == 'home' %} nav-current{% endif %}" role="presentation"><a href="{{ site.baseurl }}">Home</a></li>
+        <li class="nav-notes {% if page.current == 'notes' %} nav-current{% endif %}" role="presentation"><a href="{{ site.baseurl }}notes.html">随手记</a></li>
         <li class="nav-about {% if page.current == 'about' %} nav-current{% endif %}" role="presentation"><a href="{{ site.baseurl }}about.html">About</a></li>
         <li class="nav-fables {% if page.url contains 'machine' %} nav-current{% endif %}" role="presentation"><a href="{{ site.baseurl }}tag/machine/">Machine</a></li>
         <li class="nav-speeches {% if page.url contains 'human' %} nav-current{% endif %}" role="presentation"><a href="{{ site.baseurl }}tag/human/">Human</a></li>

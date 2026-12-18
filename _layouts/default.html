@@ -19,6 +19,7 @@
     <link rel="stylesheet" type="text/css"
           href="//fonts.googleapis.com/css?family=Merriweather:300,700,700italic,300italic|Open+Sans:700,400" />
     <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}assets/css/syntax.css" />
+    {% if page.extra_css %}<link rel="stylesheet" type="text/css" href="{{ site.baseurl }}{{ page.extra_css }}" />{% endif %}
     
     <!-- [[! Ghost outputs important style and meta data with this tag ]] -->
     {% include head.html %}

@@ -1,0 +1,54 @@
+---
+layout: page
+title: 随手记
+class: 'page-template'
+navigation: True
+logo: 'assets/images/ghost.png'
+current: notes
+extra_css: 'assets/css/notes.css'
+---
+{% comment %}
+  Each note is one file in _moments/, e.g. _moments/2019-05-03-qinghai-lake.md:
+
+  ---
+  date: 2019-05-03 20:10
+  location: 青海湖                     # optional
+  images:                               # optional, 1–9 images
+    - assets/moments/2019/2019-05-03-1.jpg
+  video: assets/moments/2019/x.mp4      # optional, short clips only
+  link:                                 # optional
+    url: https://...
+    title: ...
+  ---
+  The text of the note (Markdown).
+{% endcomment %}
+{% assign notes = site.moments | sort: 'date' | reverse %}
+{% if notes.size == 0 %}
+<p class="notes-empty">还没有内容。</p>
+{% else %}
+{% assign years = notes | group_by_exp: "n", "n.date | date: '%Y'" %}
+<div class="notes">
+{% for year in years %}
+  <h2 class="notes-year">{{ year.name }}</h2>
+  {% for n in year.items %}
+  <div class="note" id="{{ n.date | date: '%Y%m%d-%H%M' }}">
+    <div class="note-meta">
+      <a href="#{{ n.date | date: '%Y%m%d-%H%M' }}"><time datetime="{{ n.date | date_to_xmlschema }}">{{ n.date | date: '%Y-%m-%d' }}</time></a>{% if n.location %}<span class="note-location">{{ n.location }}</span>{% endif %}
+    </div>
+    <div class="note-text">{{ n.content | markdownify }}</div>
+    {% if n.images and n.images.size > 0 %}
+    <div class="note-pics{% if n.images.size == 1 %} one{% elsif n.images.size == 2 or n.images.size == 4 %} two{% endif %}">
+      {% for img in n.images %}<a href="{{ site.baseurl }}{{ img }}" target="_blank" rel="noopener"><img src="{{ site.baseurl }}{{ img }}" alt="" loading="lazy" /></a>{% endfor %}
+    </div>
+    {% endif %}
+    {% if n.video %}
+    <video class="note-video" src="{{ site.baseurl }}{{ n.video }}" controls preload="metadata" playsinline></video>
+    {% endif %}
+    {% if n.link %}
+    <a class="note-link" href="{{ n.link.url }}" target="_blank" rel="noopener">{{ n.link.title | default: n.link.url }}</a>
+    {% endif %}
+  </div>
+  {% endfor %}
+{% endfor %}
+</div>
+{% endif %}
